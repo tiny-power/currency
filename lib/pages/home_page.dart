@@ -158,6 +158,18 @@ class _HomePageState extends State<HomePage> with RouteAware {
       }
     } else if (key == 'C') {
       controller.text = '';
+    } else if (key == '%') {
+      controller.text = '';
+    } else if (key == '÷') {
+      controller.text = '';
+    } else if (key == '×') {
+      controller.text = '';
+    } else if (key == '-') {
+      controller.text = '';
+    } else if (key == '+') {
+      controller.text = '';
+    } else if (key == '=') {
+      controller.text = '';
     } else {
       controller.text = controller.text + key;
     }
