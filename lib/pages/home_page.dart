@@ -27,6 +27,7 @@ class _HomePageState extends State<HomePage> with RouteAware {
   final TextEditingController controller = TextEditingController();
   int selectIndex = 0;
   String selectName = 'AUD';
+  String switchName = 'AUD';
   double selectValue = 0;
   Map<String, dynamic> rates = {};
   final formatter = NumberFormat('#,##0.00');
@@ -59,6 +60,7 @@ class _HomePageState extends State<HomePage> with RouteAware {
     if (name != null) {
       setState(() {
         selectName = name;
+        switchName = name;
       });
     }
   }
@@ -117,15 +119,17 @@ class _HomePageState extends State<HomePage> with RouteAware {
     currencyModel.queryData(1);
   }
 
-  Future<void> deleteById(int id, String name) async {
+  Future<void> deleteById(int id) async {
+    final currencyModel = Provider.of<CurrencyModel>(context, listen: false);
+    String name = currencyModel.list[0]['name'];
     setState(() {
       selectIndex = 0;
-      selectName = name;
+      switchName = name;
     });
+    controller.text = '';
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     await prefs.setInt('index', 0);
     await prefs.setString('name', name);
-    final currencyModel = Provider.of<CurrencyModel>(context, listen: false);
     currencyModel.update(id, 2);
   }
 
@@ -139,7 +143,7 @@ class _HomePageState extends State<HomePage> with RouteAware {
     await prefs.setString('name', name);
     setState(() {
       selectIndex = index;
-      selectName = name;
+      switchName = name;
     });
     controller.text = '';
   }
@@ -180,6 +184,7 @@ class _HomePageState extends State<HomePage> with RouteAware {
       inputValue = '0';
     }
     setState(() {
+      selectName = switchName;
       selectValue = double.parse(inputValue);
     });
   }
@@ -226,8 +231,7 @@ class _HomePageState extends State<HomePage> with RouteAware {
                 children: [
                   SlidableAction(
                     onPressed: (context) => deleteById(
-                      currencyModel.list[index]["id"],
-                      currencyModel.list[index]['name'],
+                      currencyModel.list[index]["id"]
                     ),
                     backgroundColor: Color(0xFFFE4A49),
                     foregroundColor: Colors.white,
