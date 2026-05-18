@@ -25,9 +25,5 @@ class MessageLookup extends MessageLookupByLibrary {
     "app_name": MessageLookupByLibrary.simpleMessage("LastTime"),
     "delete": MessageLookupByLibrary.simpleMessage("ลบ"),
     "edit": MessageLookupByLibrary.simpleMessage("แก้ไข"),
-    "never_logged": MessageLookupByLibrary.simpleMessage("ไม่เคยบันทึก"),
-    "slogan": MessageLookupByLibrary.simpleMessage(
-      "ติดตามว่าคุณทำสิ่งนั้นครั้งล่าสุดเมื่อไหร่",
-    ),
   };
 }

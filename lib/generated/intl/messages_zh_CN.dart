@@ -26,7 +26,5 @@ class MessageLookup extends MessageLookupByLibrary {
     "app_name": MessageLookupByLibrary.simpleMessage("FXConvert"),
     "delete": MessageLookupByLibrary.simpleMessage("删除"),
     "edit": MessageLookupByLibrary.simpleMessage("编辑"),
-    "never_logged": MessageLookupByLibrary.simpleMessage("从未记录"),
-    "slogan": MessageLookupByLibrary.simpleMessage("记录你上次做某件事的时间"),
   };
 }

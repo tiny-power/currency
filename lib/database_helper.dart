@@ -26,26 +26,13 @@ class DatabaseHelper {
     final List<dynamic> jsonList = jsonDecode(commandContent);
     try {
       await db.execute(
-        'CREATE TABLE Currency (id INTEGER PRIMARY KEY, name TEXT, desc TEXT)',
+        'CREATE TABLE Currency (id INTEGER PRIMARY KEY, name TEXT, desc TEXT, status TINYINT)',
       );
       var batch = db.batch();
       for (var item in jsonList) {
         batch.insert('Currency', item);
       }
       await batch.commit(noResult: true);
-    } catch (e) {
-      e.toString();
-    }
-    try {
-      await db.execute(
-        'CREATE TABLE Record (id INTEGER PRIMARY KEY, name TEXT, desc TEXT, unit TEXT, value NUMERIC, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)',
-      );
-      await db.rawInsert(
-        'INSERT INTO Record(name, desc, unit, value) VALUES("AUD", "Australian Dollar", "asd", 0)',
-      );
-      await db.rawInsert(
-        'INSERT INTO Record(name, desc, unit, value) VALUES("USD", "US Dollar", "asd", 0)',
-      );
     } catch (e) {
       e.toString();
     }

@@ -59,16 +59,6 @@ class S {
     return Intl.message('FXConvert', name: 'app_name', desc: '', args: []);
   }
 
-  /// `Track when you last did anything`
-  String get slogan {
-    return Intl.message(
-      'Track when you last did anything',
-      name: 'slogan',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `Delete`
   String get delete {
     return Intl.message('Delete', name: 'delete', desc: '', args: []);
@@ -77,16 +67,6 @@ class S {
   /// `Edit`
   String get edit {
     return Intl.message('Edit', name: 'edit', desc: '', args: []);
-  }
-
-  /// `Never logged`
-  String get never_logged {
-    return Intl.message(
-      'Never logged',
-      name: 'never_logged',
-      desc: '',
-      args: [],
-    );
   }
 
   /// `Add Currency`

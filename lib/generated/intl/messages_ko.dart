@@ -25,7 +25,5 @@ class MessageLookup extends MessageLookupByLibrary {
     "app_name": MessageLookupByLibrary.simpleMessage("LastTime"),
     "delete": MessageLookupByLibrary.simpleMessage("삭제"),
     "edit": MessageLookupByLibrary.simpleMessage("편집"),
-    "never_logged": MessageLookupByLibrary.simpleMessage("기록 없음"),
-    "slogan": MessageLookupByLibrary.simpleMessage("마지막으로 한 일을 기록하세요"),
   };
 }

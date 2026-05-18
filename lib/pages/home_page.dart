@@ -3,16 +3,18 @@
 import 'dart:async';
 
 import 'package:currency/main.dart';
+import 'package:currency/providers/currency_model.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
+import 'package:intl/intl.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:purchases_ui_flutter/purchases_ui_flutter.dart';
 import 'package:currency/generated/l10n.dart';
 import 'package:currency/providers/purchage_model.dart';
 import 'package:currency/routes/app_routes.dart';
 import 'package:flutter/material.dart';
-import 'package:currency/providers/recorder_model.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -22,24 +24,54 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> with RouteAware {
+  final TextEditingController controller = TextEditingController();
   int selectIndex = 0;
+  String selectName = 'USD';
+  double selectValue = 0;
+  Map<String, dynamic> rates = {};
+  final formatter = NumberFormat('#,##0.00');
 
   @override
   void initState() {
-    final recorderModel = Provider.of<RecorderModel>(context, listen: false);
-    recorderModel.queryData();
+    final currencyModel = Provider.of<CurrencyModel>(context, listen: false);
+    currencyModel.queryData(1);
     getBaseRate();
     super.initState();
     purchasesListener();
+  }
+
+  Future<void> initRate() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    int? index = prefs.getInt('index');
+    if (index != null) {
+      setState(() {
+        selectIndex = index;
+      });
+    }
+    double? value = prefs.getDouble('value');
+    if (value != null) {
+      setState(() {
+        selectValue = value;
+      });
+    }
+    String? name = prefs.getString('name');
+    if (name != null) {
+      setState(() {
+        selectName = name;
+      });
+    }
   }
 
   void getBaseRate() async {
     try {
       final response = await dio.get('https://fxapi.app/api/usd.json');
       Map<String, dynamic> data = response.data;
-      debugPrint(data['rates'].toString());
+      setState(() {
+        rates = data['rates'];
+      });
     } catch (e) {
       e.toString();
+      debugPrint(e.toString());
     }
   }
 
@@ -78,48 +110,78 @@ class _HomePageState extends State<HomePage> with RouteAware {
   }
 
   @override
-  void didPopNext() {}
+  void didPopNext() {
+    final currencyModel = Provider.of<CurrencyModel>(context, listen: false);
+    currencyModel.queryData(1);
+  }
 
-  void deleteById(int index, String id) {
+  Future<void> deleteById(int id, String name) async {
     setState(() {
       selectIndex = 0;
+      selectName = name;
     });
-    final recorderModel = Provider.of<RecorderModel>(context, listen: false);
-    recorderModel.deleteById(index, id);
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setInt('index', 0);
+    await prefs.setString('name', name);
+    final currencyModel = Provider.of<CurrencyModel>(context, listen: false);
+    currencyModel.update(id, 2);
   }
 
   void _onPressed() async {
     context.push('/newEvent');
   }
 
-  void _onSelected(int index) {
+  Future<void> _onSelected(int index, String name) async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setInt('index', index);
+    await prefs.setString('name', name);
     setState(() {
       selectIndex = index;
     });
+    controller.text = '';
   }
 
   Future<void> _onPruchage() async {
     await RevenueCatUI.presentPaywall();
   }
 
-  Widget buildRecord(RecorderModel recorderModel) {
+  void keyTap(String key) {
+    controller.text = controller.text + key;
+    setState(() {
+      selectValue = double.parse(controller.text);
+    });
+    debugPrint(selectValue.toString());
+  }
+
+  Widget buildAmount(String name) {
+    //USD 1 6.7
+    //CNY 1 1/6.7
+    //selectName
+    return Text(
+      rates[name] != null ? formatter.format(rates[name] * selectValue) : "1",
+      textAlign: .right,
+      style: TextStyle(fontSize: 32, fontWeight: .bold),
+    );
+  }
+
+  Widget buildRecord(CurrencyModel currencyModel) {
     return ListView.builder(
-      itemCount: recorderModel.list.length,
+      itemCount: currencyModel.list.length,
       itemBuilder: (BuildContext context, int index) {
         return GestureDetector(
-          onTap: () => _onSelected(index),
+          onTap: () => _onSelected(index, currencyModel.list[index]['name']),
           child: Container(
             margin: .only(bottom: 12),
             child: Slidable(
               key: ValueKey(index),
-              enabled: recorderModel.list.length > 2,
+              enabled: currencyModel.list.length > 2,
               endActionPane: ActionPane(
                 motion: const DrawerMotion(),
                 children: [
                   SlidableAction(
                     onPressed: (context) => deleteById(
-                      index,
-                      recorderModel.list[index]["id"].toString(),
+                      currencyModel.list[index]["id"],
+                      currencyModel.list[index]['name'],
                     ),
                     backgroundColor: Color(0xFFFE4A49),
                     foregroundColor: Colors.white,
@@ -165,7 +227,7 @@ class _HomePageState extends State<HomePage> with RouteAware {
                             child: ClipRRect(
                               borderRadius: .circular(6),
                               child: Image.asset(
-                                'assets/finance/${recorderModel.list[index]['name']}.webp',
+                                'assets/finance/${currencyModel.list[index]['name']}.webp',
                                 width: 32,
                                 height: 32,
                                 cacheWidth: 60,
@@ -178,13 +240,13 @@ class _HomePageState extends State<HomePage> with RouteAware {
                             crossAxisAlignment: .start,
                             children: [
                               Text(
-                                recorderModel.list[index]['name'],
+                                currencyModel.list[index]['name'],
                                 style: TextStyle(fontWeight: .bold),
                               ),
                               SizedBox(
                                 width: 62,
                                 child: Text(
-                                  recorderModel.list[index]['desc'],
+                                  currencyModel.list[index]['desc'],
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(fontSize: 12),
@@ -196,11 +258,7 @@ class _HomePageState extends State<HomePage> with RouteAware {
                       ),
                     ),
                     Expanded(
-                      child: Text(
-                        recorderModel.list[index]['value'].toString(),
-                        textAlign: .right,
-                        style: TextStyle(fontSize: 32, fontWeight: .bold),
-                      ),
+                      child: buildAmount(currencyModel.list[index]['name']),
                     ),
                   ],
                 ),
@@ -230,9 +288,9 @@ class _HomePageState extends State<HomePage> with RouteAware {
       body: Column(
         children: [
           Expanded(
-            child: Consumer<RecorderModel>(
-              builder: (context, recorderModel, child) {
-                return buildRecord(recorderModel);
+            child: Consumer<CurrencyModel>(
+              builder: (context, currencyModel, child) {
+                return buildRecord(currencyModel);
               },
             ),
           ),
@@ -320,17 +378,20 @@ class _HomePageState extends State<HomePage> with RouteAware {
                   spacing: 12,
                   children: [
                     Expanded(
-                      child: AspectRatio(
-                        aspectRatio: 1.10,
-                        child: Container(
-                          alignment: .center,
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).colorScheme.onPrimary,
-                            borderRadius: .circular(60),
-                          ),
-                          child: Text(
-                            '7',
-                            style: TextStyle(fontWeight: .w500, fontSize: 32),
+                      child: GestureDetector(
+                        onTap: () => keyTap('7'),
+                        child: AspectRatio(
+                          aspectRatio: 1.10,
+                          child: Container(
+                            alignment: .center,
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).colorScheme.onPrimary,
+                              borderRadius: .circular(60),
+                            ),
+                            child: Text(
+                              '7',
+                              style: TextStyle(fontWeight: .w500, fontSize: 32),
+                            ),
                           ),
                         ),
                       ),

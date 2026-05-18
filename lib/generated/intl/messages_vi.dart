@@ -25,9 +25,5 @@ class MessageLookup extends MessageLookupByLibrary {
     "app_name": MessageLookupByLibrary.simpleMessage("LastTime"),
     "delete": MessageLookupByLibrary.simpleMessage("Xóa"),
     "edit": MessageLookupByLibrary.simpleMessage("Chỉnh sửa"),
-    "never_logged": MessageLookupByLibrary.simpleMessage("Chưa từng ghi lại"),
-    "slogan": MessageLookupByLibrary.simpleMessage(
-      "Theo dõi lần cuối bạn làm điều gì đó",
-    ),
   };
 }

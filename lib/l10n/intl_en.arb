@@ -1,8 +1,6 @@
 {
     "app_name": "FXConvert",
-    "slogan": "Track when you last did anything",
     "delete": "Delete",
     "edit": "Edit",
-    "never_logged": "Never logged",
     "add_currency": "Add Currency"   
 }

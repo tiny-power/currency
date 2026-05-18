@@ -26,9 +26,5 @@ class MessageLookup extends MessageLookupByLibrary {
     "app_name": MessageLookupByLibrary.simpleMessage("FXConvert"),
     "delete": MessageLookupByLibrary.simpleMessage("Delete"),
     "edit": MessageLookupByLibrary.simpleMessage("Edit"),
-    "never_logged": MessageLookupByLibrary.simpleMessage("Never logged"),
-    "slogan": MessageLookupByLibrary.simpleMessage(
-      "Track when you last did anything",
-    ),
   };
 }

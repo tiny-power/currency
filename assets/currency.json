@@ -1,42 +1,52 @@
 [
     {
         "name": "AUD",
-        "desc": "Australian Dollar"
+        "desc": "Australian Dollar",
+        "status": 1
     },
     {
         "name": "CNY",
-        "desc": "Chinese Yuan"
+        "desc": "Chinese Yuan",
+        "status": 2
     },
     {
         "name": "HKD",
-        "desc": "Hong Kong Dollar"
+        "desc": "Hong Kong Dollar",
+        "status": 2
     },
     {
         "name": "SGD",
-        "desc": "Singapore Dollar"
+        "desc": "Singapore Dollar",
+        "status": 2
     },
     {
         "name": "IDR",
-        "desc": "Indonesian Rupiah"
+        "desc": "Indonesian Rupiah",
+        "status": 2
     },
     {
         "name": "MYR",
-        "desc": "Malaysian Ringgit"
+        "desc": "Malaysian Ringgit",
+        "status": 2
     },
     {
         "name": "PHP",
-        "desc": "Philippine Peso"
+        "desc": "Philippine Peso",
+        "status": 2
     },
     {
         "name": "TWD",
-        "desc": "Taiwan Dollar"
+        "desc": "Taiwan Dollar",
+        "status": 2
     },
     {
         "name": "RUB",
-        "desc": "Russian Ruble"
+        "desc": "Russian Ruble",
+        "status": 2
     },
     {
         "name": "USD",
-        "desc": "US Dollar"
+        "desc": "US Dollar",
+        "status": 1
     }
 ]

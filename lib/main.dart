@@ -20,7 +20,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'routes/app_routes.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
-import 'providers/recorder_model.dart';
 import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'generated/l10n.dart';
@@ -78,7 +77,6 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider(create: (_) => CurrencyModel()),
         ChangeNotifierProvider(create: (_) => NativeModel()),
         ChangeNotifierProvider(create: (_) => PurchageModel()),
-        ChangeNotifierProvider(create: (_) => RecorderModel()),
         ChangeNotifierProvider(create: (_) => RewardModel()),
         ChangeNotifierProvider(create: (_) => RewarderModel()),
         ChangeNotifierProvider(create: (_) => SeconderModel()),

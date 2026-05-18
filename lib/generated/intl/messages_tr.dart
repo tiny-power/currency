@@ -25,9 +25,5 @@ class MessageLookup extends MessageLookupByLibrary {
     "app_name": MessageLookupByLibrary.simpleMessage("LastTime"),
     "delete": MessageLookupByLibrary.simpleMessage("Sil"),
     "edit": MessageLookupByLibrary.simpleMessage("Düzenle"),
-    "never_logged": MessageLookupByLibrary.simpleMessage("Hiç kaydedilmedi"),
-    "slogan": MessageLookupByLibrary.simpleMessage(
-      "Bir şeyi en son ne zaman yaptığını takip et",
-    ),
   };
 }
