@@ -26,13 +26,14 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> with RouteAware {
   final TextEditingController controller = TextEditingController();
   int selectIndex = 0;
-  String selectName = 'USD';
+  String selectName = 'AUD';
   double selectValue = 0;
   Map<String, dynamic> rates = {};
   final formatter = NumberFormat('#,##0.00');
 
   @override
   void initState() {
+    initRate();
     final currencyModel = Provider.of<CurrencyModel>(context, listen: false);
     currencyModel.queryData(1);
     getBaseRate();
@@ -66,12 +67,13 @@ class _HomePageState extends State<HomePage> with RouteAware {
     try {
       final response = await dio.get('https://fxapi.app/api/usd.json');
       Map<String, dynamic> data = response.data;
+      Map<String, dynamic> ratesData = data['rates'];
+      ratesData['USD'] = 1;
       setState(() {
-        rates = data['rates'];
+        rates = ratesData;
       });
     } catch (e) {
       e.toString();
-      debugPrint(e.toString());
     }
   }
 
@@ -137,6 +139,7 @@ class _HomePageState extends State<HomePage> with RouteAware {
     await prefs.setString('name', name);
     setState(() {
       selectIndex = index;
+      selectName = name;
     });
     controller.text = '';
   }
@@ -146,22 +149,53 @@ class _HomePageState extends State<HomePage> with RouteAware {
   }
 
   void keyTap(String key) {
-    controller.text = controller.text + key;
+    if (key == 'backspace') {
+      if (controller.text != '') {
+        controller.text = controller.text.substring(
+          0,
+          controller.text.length - 1,
+        );
+      }
+    } else if (key == 'C') {
+      controller.text = '';
+    } else {
+      controller.text = controller.text + key;
+    }
+    String inputValue = controller.text;
+    if (controller.text != '') {
+      inputValue = controller.text;
+    } else {
+      inputValue = '0';
+    }
     setState(() {
-      selectValue = double.parse(controller.text);
+      selectValue = double.parse(inputValue);
     });
-    debugPrint(selectValue.toString());
   }
 
   Widget buildAmount(String name) {
-    //USD 1 6.7
-    //CNY 1 1/6.7
-    //selectName
-    return Text(
-      rates[name] != null ? formatter.format(rates[name] * selectValue) : "1",
-      textAlign: .right,
-      style: TextStyle(fontSize: 32, fontWeight: .bold),
-    );
+    bool isTure = rates[name] != null && rates[selectName] != null;
+    if (isTure) {
+      double formatterValue = rates[name] * selectValue / rates[selectName];
+      if (formatterValue == formatterValue.toInt()) {
+        return Text(
+          formatterValue.toInt().toString(),
+          textAlign: .right,
+          style: TextStyle(fontSize: 32, fontWeight: .bold),
+        );
+      } else {
+        return Text(
+          formatter.format(formatterValue),
+          textAlign: .right,
+          style: TextStyle(fontSize: 32, fontWeight: .bold),
+        );
+      }
+    } else {
+      return Text(
+        "",
+        textAlign: .right,
+        style: TextStyle(fontSize: 32, fontWeight: .bold),
+      );
+    }
   }
 
   Widget buildRecord(CurrencyModel currencyModel) {
@@ -304,69 +338,87 @@ class _HomePageState extends State<HomePage> with RouteAware {
                   spacing: 12,
                   children: [
                     Expanded(
-                      child: AspectRatio(
-                        aspectRatio: 1.10,
-                        child: Container(
-                          alignment: .center,
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).colorScheme.outlineVariant,
-                            borderRadius: .circular(60),
-                          ),
-                          child: Icon(
-                            Icons.backspace_outlined,
-                            size: 32,
-                            fontWeight: .w400,
-                          ),
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      child: AspectRatio(
-                        aspectRatio: 1.10,
-                        child: Container(
-                          alignment: .center,
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).colorScheme.outlineVariant,
-                            borderRadius: .circular(60),
-                          ),
-                          child: Text(
-                            'C',
-                            style: TextStyle(fontWeight: .w500, fontSize: 32),
+                      child: GestureDetector(
+                        onTap: () => keyTap('backspace'),
+                        child: AspectRatio(
+                          aspectRatio: 1.10,
+                          child: Container(
+                            alignment: .center,
+                            decoration: BoxDecoration(
+                              color: Theme.of(
+                                context,
+                              ).colorScheme.outlineVariant,
+                              borderRadius: .circular(60),
+                            ),
+                            child: Icon(
+                              Icons.backspace_outlined,
+                              size: 32,
+                              fontWeight: .w400,
+                            ),
                           ),
                         ),
                       ),
                     ),
                     Expanded(
-                      child: AspectRatio(
-                        aspectRatio: 1.10,
-                        child: Container(
-                          alignment: .center,
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).colorScheme.outlineVariant,
-                            borderRadius: .circular(60),
-                          ),
-                          child: Text(
-                            '%',
-                            style: TextStyle(fontWeight: .w500, fontSize: 32),
+                      child: GestureDetector(
+                        onTap: () => keyTap('C'),
+                        child: AspectRatio(
+                          aspectRatio: 1.10,
+                          child: Container(
+                            alignment: .center,
+                            decoration: BoxDecoration(
+                              color: Theme.of(
+                                context,
+                              ).colorScheme.outlineVariant,
+                              borderRadius: .circular(60),
+                            ),
+                            child: Text(
+                              'C',
+                              style: TextStyle(fontWeight: .w500, fontSize: 32),
+                            ),
                           ),
                         ),
                       ),
                     ),
                     Expanded(
-                      child: AspectRatio(
-                        aspectRatio: 1.10,
-                        child: Container(
-                          alignment: .center,
-                          decoration: BoxDecoration(
-                            color: Color(0xFFFF9500),
-                            borderRadius: .circular(60),
+                      child: GestureDetector(
+                        onTap: () => keyTap('%'),
+                        child: AspectRatio(
+                          aspectRatio: 1.10,
+                          child: Container(
+                            alignment: .center,
+                            decoration: BoxDecoration(
+                              color: Theme.of(
+                                context,
+                              ).colorScheme.outlineVariant,
+                              borderRadius: .circular(60),
+                            ),
+                            child: Text(
+                              '%',
+                              style: TextStyle(fontWeight: .w500, fontSize: 32),
+                            ),
                           ),
-                          child: Text(
-                            '÷',
-                            style: TextStyle(
-                              fontWeight: .w500,
-                              fontSize: 48,
-                              color: Colors.white,
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () => keyTap('÷'),
+                        child: AspectRatio(
+                          aspectRatio: 1.10,
+                          child: Container(
+                            alignment: .center,
+                            decoration: BoxDecoration(
+                              color: Color(0xFFFF9500),
+                              borderRadius: .circular(60),
+                            ),
+                            child: Text(
+                              '÷',
+                              style: TextStyle(
+                                fontWeight: .w500,
+                                fontSize: 48,
+                                color: Colors.white,
+                              ),
                             ),
                           ),
                         ),
@@ -397,52 +449,61 @@ class _HomePageState extends State<HomePage> with RouteAware {
                       ),
                     ),
                     Expanded(
-                      child: AspectRatio(
-                        aspectRatio: 1.10,
-                        child: Container(
-                          alignment: .center,
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).colorScheme.onPrimary,
-                            borderRadius: .circular(60),
-                          ),
-                          child: Text(
-                            '8',
-                            style: TextStyle(fontWeight: .w500, fontSize: 32),
-                          ),
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      child: AspectRatio(
-                        aspectRatio: 1.10,
-                        child: Container(
-                          alignment: .center,
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).colorScheme.onPrimary,
-                            borderRadius: .circular(60),
-                          ),
-                          child: Text(
-                            '9',
-                            style: TextStyle(fontWeight: .w500, fontSize: 32),
+                      child: GestureDetector(
+                        onTap: () => keyTap('8'),
+                        child: AspectRatio(
+                          aspectRatio: 1.10,
+                          child: Container(
+                            alignment: .center,
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).colorScheme.onPrimary,
+                              borderRadius: .circular(60),
+                            ),
+                            child: Text(
+                              '8',
+                              style: TextStyle(fontWeight: .w500, fontSize: 32),
+                            ),
                           ),
                         ),
                       ),
                     ),
                     Expanded(
-                      child: AspectRatio(
-                        aspectRatio: 1.10,
-                        child: Container(
-                          alignment: .center,
-                          decoration: BoxDecoration(
-                            color: Color(0xFFFF9500),
-                            borderRadius: .circular(60),
+                      child: GestureDetector(
+                        onTap: () => keyTap('9'),
+                        child: AspectRatio(
+                          aspectRatio: 1.10,
+                          child: Container(
+                            alignment: .center,
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).colorScheme.onPrimary,
+                              borderRadius: .circular(60),
+                            ),
+                            child: Text(
+                              '9',
+                              style: TextStyle(fontWeight: .w500, fontSize: 32),
+                            ),
                           ),
-                          child: Text(
-                            '×',
-                            style: TextStyle(
-                              fontWeight: .w500,
-                              fontSize: 48,
-                              color: Colors.white,
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () => keyTap('×'),
+                        child: AspectRatio(
+                          aspectRatio: 1.10,
+                          child: Container(
+                            alignment: .center,
+                            decoration: BoxDecoration(
+                              color: Color(0xFFFF9500),
+                              borderRadius: .circular(60),
+                            ),
+                            child: Text(
+                              '×',
+                              style: TextStyle(
+                                fontWeight: .w500,
+                                fontSize: 48,
+                                color: Colors.white,
+                              ),
                             ),
                           ),
                         ),
@@ -454,68 +515,80 @@ class _HomePageState extends State<HomePage> with RouteAware {
                   spacing: 12,
                   children: [
                     Expanded(
-                      child: AspectRatio(
-                        aspectRatio: 1.10,
-                        child: Container(
-                          alignment: .center,
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).colorScheme.onPrimary,
-                            borderRadius: .circular(60),
-                          ),
-                          child: Text(
-                            '4',
-                            style: TextStyle(fontWeight: .w500, fontSize: 32),
-                          ),
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      child: AspectRatio(
-                        aspectRatio: 1.10,
-                        child: Container(
-                          alignment: .center,
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).colorScheme.onPrimary,
-                            borderRadius: .circular(60),
-                          ),
-                          child: Text(
-                            '5',
-                            style: TextStyle(fontWeight: .w500, fontSize: 32),
+                      child: GestureDetector(
+                        onTap: () => keyTap('4'),
+                        child: AspectRatio(
+                          aspectRatio: 1.10,
+                          child: Container(
+                            alignment: .center,
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).colorScheme.onPrimary,
+                              borderRadius: .circular(60),
+                            ),
+                            child: Text(
+                              '4',
+                              style: TextStyle(fontWeight: .w500, fontSize: 32),
+                            ),
                           ),
                         ),
                       ),
                     ),
                     Expanded(
-                      child: AspectRatio(
-                        aspectRatio: 1.10,
-                        child: Container(
-                          alignment: .center,
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).colorScheme.onPrimary,
-                            borderRadius: .circular(60),
-                          ),
-                          child: Text(
-                            '6',
-                            style: TextStyle(fontWeight: .w500, fontSize: 32),
+                      child: GestureDetector(
+                        onTap: () => keyTap('5'),
+                        child: AspectRatio(
+                          aspectRatio: 1.10,
+                          child: Container(
+                            alignment: .center,
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).colorScheme.onPrimary,
+                              borderRadius: .circular(60),
+                            ),
+                            child: Text(
+                              '5',
+                              style: TextStyle(fontWeight: .w500, fontSize: 32),
+                            ),
                           ),
                         ),
                       ),
                     ),
                     Expanded(
-                      child: AspectRatio(
-                        aspectRatio: 1.10,
-                        child: Container(
-                          alignment: .center,
-                          decoration: BoxDecoration(
-                            color: Color(0xFFFF9500),
-                            borderRadius: .circular(60),
+                      child: GestureDetector(
+                        onTap: () => keyTap('6'),
+                        child: AspectRatio(
+                          aspectRatio: 1.10,
+                          child: Container(
+                            alignment: .center,
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).colorScheme.onPrimary,
+                              borderRadius: .circular(60),
+                            ),
+                            child: Text(
+                              '6',
+                              style: TextStyle(fontWeight: .w500, fontSize: 32),
+                            ),
                           ),
-                          child: Text(
-                            '-',
-                            style: TextStyle(
-                              fontWeight: .w500,
-                              fontSize: 48,
-                              color: Colors.white,
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () => keyTap('-'),
+                        child: AspectRatio(
+                          aspectRatio: 1.10,
+                          child: Container(
+                            alignment: .center,
+                            decoration: BoxDecoration(
+                              color: Color(0xFFFF9500),
+                              borderRadius: .circular(60),
+                            ),
+                            child: Text(
+                              '-',
+                              style: TextStyle(
+                                fontWeight: .w500,
+                                fontSize: 48,
+                                color: Colors.white,
+                              ),
                             ),
                           ),
                         ),
@@ -527,68 +600,80 @@ class _HomePageState extends State<HomePage> with RouteAware {
                   spacing: 12,
                   children: [
                     Expanded(
-                      child: AspectRatio(
-                        aspectRatio: 1.10,
-                        child: Container(
-                          alignment: .center,
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).colorScheme.onPrimary,
-                            borderRadius: .circular(60),
-                          ),
-                          child: Text(
-                            '1',
-                            style: TextStyle(fontWeight: .w500, fontSize: 32),
-                          ),
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      child: AspectRatio(
-                        aspectRatio: 1.10,
-                        child: Container(
-                          alignment: .center,
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).colorScheme.onPrimary,
-                            borderRadius: .circular(60),
-                          ),
-                          child: Text(
-                            '2',
-                            style: TextStyle(fontWeight: .w500, fontSize: 32),
+                      child: GestureDetector(
+                        onTap: () => keyTap('1'),
+                        child: AspectRatio(
+                          aspectRatio: 1.10,
+                          child: Container(
+                            alignment: .center,
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).colorScheme.onPrimary,
+                              borderRadius: .circular(60),
+                            ),
+                            child: Text(
+                              '1',
+                              style: TextStyle(fontWeight: .w500, fontSize: 32),
+                            ),
                           ),
                         ),
                       ),
                     ),
                     Expanded(
-                      child: AspectRatio(
-                        aspectRatio: 1.10,
-                        child: Container(
-                          alignment: .center,
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).colorScheme.onPrimary,
-                            borderRadius: .circular(60),
-                          ),
-                          child: Text(
-                            '3',
-                            style: TextStyle(fontWeight: .w500, fontSize: 32),
+                      child: GestureDetector(
+                        onTap: () => keyTap('2'),
+                        child: AspectRatio(
+                          aspectRatio: 1.10,
+                          child: Container(
+                            alignment: .center,
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).colorScheme.onPrimary,
+                              borderRadius: .circular(60),
+                            ),
+                            child: Text(
+                              '2',
+                              style: TextStyle(fontWeight: .w500, fontSize: 32),
+                            ),
                           ),
                         ),
                       ),
                     ),
                     Expanded(
-                      child: AspectRatio(
-                        aspectRatio: 1.10,
-                        child: Container(
-                          alignment: .center,
-                          decoration: BoxDecoration(
-                            color: Color(0xFFFF9500),
-                            borderRadius: .circular(60),
+                      child: GestureDetector(
+                        onTap: () => keyTap('3'),
+                        child: AspectRatio(
+                          aspectRatio: 1.10,
+                          child: Container(
+                            alignment: .center,
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).colorScheme.onPrimary,
+                              borderRadius: .circular(60),
+                            ),
+                            child: Text(
+                              '3',
+                              style: TextStyle(fontWeight: .w500, fontSize: 32),
+                            ),
                           ),
-                          child: Text(
-                            '+',
-                            style: TextStyle(
-                              fontWeight: .w500,
-                              fontSize: 48,
-                              color: Colors.white,
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () => keyTap('+'),
+                        child: AspectRatio(
+                          aspectRatio: 1.10,
+                          child: Container(
+                            alignment: .center,
+                            decoration: BoxDecoration(
+                              color: Color(0xFFFF9500),
+                              borderRadius: .circular(60),
+                            ),
+                            child: Text(
+                              '+',
+                              style: TextStyle(
+                                fontWeight: .w500,
+                                fontSize: 48,
+                                color: Colors.white,
+                              ),
                             ),
                           ),
                         ),
@@ -601,52 +686,61 @@ class _HomePageState extends State<HomePage> with RouteAware {
                   children: [
                     Expanded(
                       flex: 2,
-                      child: AspectRatio(
-                        aspectRatio: 2.25,
-                        child: Container(
-                          alignment: .center,
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).colorScheme.onPrimary,
-                            borderRadius: .circular(60),
-                          ),
-                          child: Text(
-                            '0',
-                            style: TextStyle(fontWeight: .w500, fontSize: 32),
-                          ),
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      child: AspectRatio(
-                        aspectRatio: 1.10,
-                        child: Container(
-                          alignment: .center,
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).colorScheme.onPrimary,
-                            borderRadius: .circular(60),
-                          ),
-                          child: Text(
-                            '.',
-                            style: TextStyle(fontWeight: .w500, fontSize: 32),
+                      child: GestureDetector(
+                        onTap: () => keyTap('0'),
+                        child: AspectRatio(
+                          aspectRatio: 2.25,
+                          child: Container(
+                            alignment: .center,
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).colorScheme.onPrimary,
+                              borderRadius: .circular(60),
+                            ),
+                            child: Text(
+                              '0',
+                              style: TextStyle(fontWeight: .w500, fontSize: 32),
+                            ),
                           ),
                         ),
                       ),
                     ),
                     Expanded(
-                      child: AspectRatio(
-                        aspectRatio: 1.10,
-                        child: Container(
-                          alignment: .center,
-                          decoration: BoxDecoration(
-                            color: Color(0xFFFF9500),
-                            borderRadius: .circular(60),
+                      child: GestureDetector(
+                        onTap: () => keyTap('.'),
+                        child: AspectRatio(
+                          aspectRatio: 1.10,
+                          child: Container(
+                            alignment: .center,
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).colorScheme.onPrimary,
+                              borderRadius: .circular(60),
+                            ),
+                            child: Text(
+                              '.',
+                              style: TextStyle(fontWeight: .w500, fontSize: 32),
+                            ),
                           ),
-                          child: Text(
-                            '=',
-                            style: TextStyle(
-                              fontWeight: .w500,
-                              fontSize: 48,
-                              color: Colors.white,
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () => keyTap('='),
+                        child: AspectRatio(
+                          aspectRatio: 1.10,
+                          child: Container(
+                            alignment: .center,
+                            decoration: BoxDecoration(
+                              color: Color(0xFFFF9500),
+                              borderRadius: .circular(60),
+                            ),
+                            child: Text(
+                              '=',
+                              style: TextStyle(
+                                fontWeight: .w500,
+                                fontSize: 48,
+                                color: Colors.white,
+                              ),
                             ),
                           ),
                         ),
