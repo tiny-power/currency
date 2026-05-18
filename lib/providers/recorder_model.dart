@@ -25,7 +25,6 @@ class RecorderModel extends ChangeNotifier {
     final db = await DatabaseHelper().database;
     try {
       await db.rawDelete('delete from Record where id=$id');
-      await db.rawDelete('delete from Record_Detail where record_id=$id');
     } catch (e) {
       e.toString();
     }
@@ -34,12 +33,14 @@ class RecorderModel extends ChangeNotifier {
 
   void insert(
     String name,
-    String codePoint
+    String desc,
+    String unit,
+    double value,
   ) async {
     final db = await DatabaseHelper().database;
     try {
       await db.rawInsert(
-        'INSERT INTO Record(name, icon) VALUES("$name" , "$codePoint")',
+        'INSERT INTO Record(name, desc, unit, value) VALUES("$name", "$desc", "$unit", $value)',
       );
       var listData = await db.rawQuery(
         'SELECT * FROM Record order by created_at desc',
@@ -58,9 +59,6 @@ class RecorderModel extends ChangeNotifier {
     final db = await DatabaseHelper().database;
     try {
       await db.rawUpdate( 'UPDATE Record SET record_time = $recordTime WHERE id = $id');
-      await db.rawInsert(
-        'INSERT INTO Record_Detail(record_id, record_time) VALUES($id , $recordTime)',
-      );
       var listData = await db.rawQuery(
         'SELECT * FROM Record order by created_at desc',
       );

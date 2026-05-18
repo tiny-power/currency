@@ -2,18 +2,17 @@
 
 import 'dart:async';
 
-import 'package:flutter/cupertino.dart';
+import 'package:currency/main.dart';
+import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:purchases_ui_flutter/purchases_ui_flutter.dart';
 import 'package:currency/generated/l10n.dart';
 import 'package:currency/providers/purchage_model.dart';
-import 'package:currency/providers/seconder_model.dart';
 import 'package:currency/routes/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:currency/providers/recorder_model.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
-import 'package:timeago/timeago.dart' as timeago;
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -23,31 +22,32 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> with RouteAware {
-  final List<Map<String, Object>> colorList = [
-    {"background": 0xFFC6F2D6, "border": 0xFF16A34A},
-    {"background": 0xFFFFE6E6, "border": 0xFFEF4444},
-    {"background": 0xFFD2DEF8, "border": 0xFFA2BBF0},
-    {"background": 0xFFE3D9F6, "border": 0xFF7C3AED},
-    {"background": 0xFFFBE1CF, "border": 0xFFF97316},
-    {"background": 0xFFF6E394, "border": 0xFFFACC15},
-    {"background": 0xFFBFCFE8, "border": 0xFF00296B},
-  ];
-  bool copied = false;
-  int index = -1;
+  int selectIndex = 0;
 
   @override
   void initState() {
     final recorderModel = Provider.of<RecorderModel>(context, listen: false);
     recorderModel.queryData();
+    getBaseRate();
     super.initState();
     purchasesListener();
+  }
+
+  void getBaseRate() async {
+    try {
+      final response = await dio.get('https://fxapi.app/api/usd.json');
+      Map<String, dynamic> data = response.data;
+      debugPrint(data['rates'].toString());
+    } catch (e) {
+      e.toString();
+    }
   }
 
   void purchasesListener() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Purchases.addCustomerInfoUpdateListener((customerInfo) {
         bool isPro =
-            customerInfo.entitlements.all["LastTime Pro"]?.isActive ?? false;
+            customerInfo.entitlements.all["FxConvert Pro"]?.isActive ?? false;
         if (isPro) {
           final purchageModel = Provider.of<PurchageModel>(
             context,
@@ -81,173 +81,135 @@ class _HomePageState extends State<HomePage> with RouteAware {
   void didPopNext() {}
 
   void deleteById(int index, String id) {
+    setState(() {
+      selectIndex = 0;
+    });
     final recorderModel = Provider.of<RecorderModel>(context, listen: false);
     recorderModel.deleteById(index, id);
   }
 
   void _onPressed() async {
-    final recorderModel = Provider.of<RecorderModel>(context, listen: false);
-    if (recorderModel.list.isNotEmpty) {
-      final purchageModel = Provider.of<PurchageModel>(context, listen: false);
-      if (purchageModel.value) {
-        context.push('/newEvent');
-      } else {
-        await RevenueCatUI.presentPaywall();
-      }
-    } else {
-      context.push('/newEvent');
-    }
+    context.push('/newEvent');
   }
 
-  void _onSelected(int i, int id) {
+  void _onSelected(int index) {
     setState(() {
-      index = i;
-      copied = true;
+      selectIndex = index;
     });
-    Future.delayed(const Duration(seconds: 2), () {
-      setState(() {
-        copied = false;
-      });
-    });
-    final recorderModel = Provider.of<RecorderModel>(context, listen: false);
-    recorderModel.update(id, DateTime.now().millisecondsSinceEpoch);
   }
 
   Future<void> _onPruchage() async {
     await RevenueCatUI.presentPaywall();
   }
 
-  Widget buildIcon(RecorderModel recorderModel, int i) {
-    if (copied && i == index) {
-      return Container(
-        margin: .only(top: 10, bottom: 10),
-        padding: .all(4),
-        decoration: BoxDecoration(
-          borderRadius: .circular(36),
-          color: Color(0xFF22c55e),
-        ),
-        child: Icon(Icons.check, size: 32, color: Colors.white),
-      );
-    } else {
-      return Text(
-        recorderModel.list[i]["icon"],
-        style: TextStyle(fontSize: 42),
-      );
-    }
-  }
-
   Widget buildRecord(RecorderModel recorderModel) {
-    if (recorderModel.list.isEmpty) {
-      return Center(
-        child: GestureDetector(
-          onTap: _onPressed,
-          child: Column(
-            mainAxisAlignment: .center,
-            crossAxisAlignment: .center,
-            spacing: 18,
-            children: [
-              Image.asset('assets/icon.png', width: 120, height: 120),
-              Text(S.current.slogan, style: TextStyle(fontSize: 18)),
-              SizedBox(height: 36),
-            ],
-          ),
-        ),
-      );
-    } else {
-      final locale = WidgetsBinding.instance.platformDispatcher.locale;
-      double screenWidth = MediaQuery.of(context).size.width;
-      return Column(
-        children: [
-          Consumer<SeconderModel>(
-            builder: (context, seconderModel, child) {
-              return SizedBox(
-                height: locale.languageCode != 'zh'
-                    ? 12
-                    : seconderModel.defaultSecond == 0
-                    ? 12
-                    : 72,
-              );
-            },
-          ),
-          Expanded(
-            child: Container(
-              padding: .only(right: 16, left: 16),
-              child: GridView(
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  mainAxisExtent: 136,
-                  mainAxisSpacing: 16,
-                  crossAxisSpacing: 16,
+    return ListView.builder(
+      itemCount: recorderModel.list.length,
+      itemBuilder: (BuildContext context, int index) {
+        return GestureDetector(
+          onTap: () => _onSelected(index),
+          child: Container(
+            margin: .only(bottom: 12),
+            child: Slidable(
+              key: ValueKey(index),
+              enabled: recorderModel.list.length > 2,
+              endActionPane: ActionPane(
+                motion: const DrawerMotion(),
+                children: [
+                  SlidableAction(
+                    onPressed: (context) => deleteById(
+                      index,
+                      recorderModel.list[index]["id"].toString(),
+                    ),
+                    backgroundColor: Color(0xFFFE4A49),
+                    foregroundColor: Colors.white,
+                    icon: Icons.delete,
+                    label: S.current.delete,
+                    borderRadius: .circular(12),
+                  ),
+                ],
+              ),
+              child: Container(
+                padding: .only(top: 8, bottom: 8, left: 8, right: 8),
+                margin: .only(left: 12, right: 12),
+                decoration: BoxDecoration(
+                  borderRadius: .circular(12),
+                  color: selectIndex == index
+                      ? Color(0xFFF3DEBD)
+                      : Theme.of(context).colorScheme.onPrimary,
                 ),
-                children: List.generate(
-                  recorderModel.list.length,
-                  (i) => CupertinoContextMenu(
-                    actions: [
-                      CupertinoContextMenuAction(
-                        trailingIcon: CupertinoIcons.delete,
-                        isDestructiveAction: true,
-                        child: Text(S.current.delete),
-                        onPressed: () {
-                          Navigator.pop(context);
-                          deleteById(i, recorderModel.list[i]['id'].toString());
-                        },
+                child: Row(
+                  spacing: 12,
+                  children: [
+                    Container(
+                      padding: .all(8),
+                      decoration: BoxDecoration(
+                        borderRadius: .circular(12),
+                        color: Theme.of(context).colorScheme.secondary,
                       ),
-                    ],
-                    child: GestureDetector(
-                      onTap: () => _onSelected(i, recorderModel.list[i]['id']),
-                      child: Container(
-                        width: (screenWidth - 36) / 2,
-                        height: 136,
-                        decoration: BoxDecoration(
-                          borderRadius: .circular(12),
-                          color: Color(
-                            colorList[i % 7]['background'] as int,
-                          ).withOpacity(0.5),
-                          border: Border.all(
-                            color: Color(
-                              colorList[i % 7]['border'] as int,
-                            ).withOpacity(0.5),
-                          ),
-                        ),
-                        child: Column(
-                          mainAxisAlignment: .center,
-                          crossAxisAlignment: .center,
-                          children: [
-                            buildIcon(recorderModel, i),
-                            Container(
-                              padding: .only(left: 2, right: 2),
-                              child: Text(
-                                recorderModel.list[i]["name"].toString(),
-                                textAlign: .center,
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: .w500,
+                      child: Row(
+                        spacing: 6,
+                        children: [
+                          Container(
+                            decoration: BoxDecoration(
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.outlineVariant,
+                                  blurRadius: 8,
+                                  offset: Offset(0, 4),
                                 ),
+                              ],
+                            ),
+                            child: ClipRRect(
+                              borderRadius: .circular(6),
+                              child: Image.asset(
+                                'assets/finance/${recorderModel.list[index]['name']}.webp',
+                                width: 32,
+                                height: 32,
+                                cacheWidth: 60,
+                                cacheHeight: 40,
+                                fit: .fill,
                               ),
                             ),
-                            Text(
-                              recorderModel.list[i]["record_time"] != null
-                                  ? timeago.format(
-                                      DateTime.fromMillisecondsSinceEpoch(
-                                        recorderModel.list[i]["record_time"],
-                                      ),
-                                    )
-                                  : S.current.never_logged,
-                              textAlign: .center,
-                              style: TextStyle(fontSize: 14),
-                            ),
-                          ],
-                        ),
+                          ),
+                          Column(
+                            crossAxisAlignment: .start,
+                            children: [
+                              Text(
+                                recorderModel.list[index]['name'],
+                                style: TextStyle(fontWeight: .bold),
+                              ),
+                              SizedBox(
+                                width: 62,
+                                child: Text(
+                                  recorderModel.list[index]['desc'],
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(fontSize: 12),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
                       ),
                     ),
-                  ),
+                    Expanded(
+                      child: Text(
+                        recorderModel.list[index]['value'].toString(),
+                        textAlign: .right,
+                        style: TextStyle(fontSize: 32, fontWeight: .bold),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
           ),
-        ],
-      );
-    }
+        );
+      },
+    );
   }
 
   @override
@@ -265,383 +227,376 @@ class _HomePageState extends State<HomePage> with RouteAware {
         ),
         actions: [IconButton(onPressed: _onPressed, icon: Icon(Icons.add))],
       ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: Consumer<RecorderModel>(
-                builder: (context, recorderModel, child) {
-                  return Text('data');
-                },
-              ),
+      body: Column(
+        children: [
+          Expanded(
+            child: Consumer<RecorderModel>(
+              builder: (context, recorderModel, child) {
+                return buildRecord(recorderModel);
+              },
             ),
-            Container(
-              padding: .only(top: 12, left: 16, right: 16),
-              child: Column(
-                spacing: 8,
-                children: [
-                  Row(
-                    spacing: 12,
-                    children: [
-                      Expanded(
-                        child: AspectRatio(
-                          aspectRatio: 1,
-                          child: Container(
-                            alignment: .center,
-                            decoration: BoxDecoration(
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.outlineVariant,
-                              shape: .circle,
-                            ),
-                            child: Icon(
-                              Icons.backspace_outlined,
-                              size: 32,
-                              fontWeight: .w400,
+          ),
+          Container(
+            padding: .only(top: 12, left: 16, right: 16),
+            margin: .only(bottom: 24),
+            child: Column(
+              spacing: 8,
+              children: [
+                Row(
+                  spacing: 12,
+                  children: [
+                    Expanded(
+                      child: AspectRatio(
+                        aspectRatio: 1.10,
+                        child: Container(
+                          alignment: .center,
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.outlineVariant,
+                            borderRadius: .circular(60),
+                          ),
+                          child: Icon(
+                            Icons.backspace_outlined,
+                            size: 32,
+                            fontWeight: .w400,
+                          ),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: AspectRatio(
+                        aspectRatio: 1.10,
+                        child: Container(
+                          alignment: .center,
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.outlineVariant,
+                            borderRadius: .circular(60),
+                          ),
+                          child: Text(
+                            'C',
+                            style: TextStyle(fontWeight: .w500, fontSize: 32),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: AspectRatio(
+                        aspectRatio: 1.10,
+                        child: Container(
+                          alignment: .center,
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.outlineVariant,
+                            borderRadius: .circular(60),
+                          ),
+                          child: Text(
+                            '%',
+                            style: TextStyle(fontWeight: .w500, fontSize: 32),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: AspectRatio(
+                        aspectRatio: 1.10,
+                        child: Container(
+                          alignment: .center,
+                          decoration: BoxDecoration(
+                            color: Color(0xFFFF9500),
+                            borderRadius: .circular(60),
+                          ),
+                          child: Text(
+                            '÷',
+                            style: TextStyle(
+                              fontWeight: .w500,
+                              fontSize: 48,
+                              color: Colors.white,
                             ),
                           ),
                         ),
                       ),
-                      Expanded(
-                        child: AspectRatio(
-                          aspectRatio: 1,
-                          child: Container(
-                            alignment: .center,
-                            decoration: BoxDecoration(
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.outlineVariant,
-                              shape: .circle,
-                            ),
-                            child: Text(
-                              'C',
-                              style: TextStyle(fontWeight: .w500, fontSize: 32),
+                    ),
+                  ],
+                ),
+                Row(
+                  spacing: 12,
+                  children: [
+                    Expanded(
+                      child: AspectRatio(
+                        aspectRatio: 1.10,
+                        child: Container(
+                          alignment: .center,
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.onPrimary,
+                            borderRadius: .circular(60),
+                          ),
+                          child: Text(
+                            '7',
+                            style: TextStyle(fontWeight: .w500, fontSize: 32),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: AspectRatio(
+                        aspectRatio: 1.10,
+                        child: Container(
+                          alignment: .center,
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.onPrimary,
+                            borderRadius: .circular(60),
+                          ),
+                          child: Text(
+                            '8',
+                            style: TextStyle(fontWeight: .w500, fontSize: 32),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: AspectRatio(
+                        aspectRatio: 1.10,
+                        child: Container(
+                          alignment: .center,
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.onPrimary,
+                            borderRadius: .circular(60),
+                          ),
+                          child: Text(
+                            '9',
+                            style: TextStyle(fontWeight: .w500, fontSize: 32),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: AspectRatio(
+                        aspectRatio: 1.10,
+                        child: Container(
+                          alignment: .center,
+                          decoration: BoxDecoration(
+                            color: Color(0xFFFF9500),
+                            borderRadius: .circular(60),
+                          ),
+                          child: Text(
+                            '×',
+                            style: TextStyle(
+                              fontWeight: .w500,
+                              fontSize: 48,
+                              color: Colors.white,
                             ),
                           ),
                         ),
                       ),
-                      Expanded(
-                        child: AspectRatio(
-                          aspectRatio: 1,
-                          child: Container(
-                            alignment: .center,
-                            decoration: BoxDecoration(
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.outlineVariant,
-                              shape: .circle,
-                            ),
-                            child: Text(
-                              '%',
-                              style: TextStyle(fontWeight: .w500, fontSize: 32),
+                    ),
+                  ],
+                ),
+                Row(
+                  spacing: 12,
+                  children: [
+                    Expanded(
+                      child: AspectRatio(
+                        aspectRatio: 1.10,
+                        child: Container(
+                          alignment: .center,
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.onPrimary,
+                            borderRadius: .circular(60),
+                          ),
+                          child: Text(
+                            '4',
+                            style: TextStyle(fontWeight: .w500, fontSize: 32),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: AspectRatio(
+                        aspectRatio: 1.10,
+                        child: Container(
+                          alignment: .center,
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.onPrimary,
+                            borderRadius: .circular(60),
+                          ),
+                          child: Text(
+                            '5',
+                            style: TextStyle(fontWeight: .w500, fontSize: 32),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: AspectRatio(
+                        aspectRatio: 1.10,
+                        child: Container(
+                          alignment: .center,
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.onPrimary,
+                            borderRadius: .circular(60),
+                          ),
+                          child: Text(
+                            '6',
+                            style: TextStyle(fontWeight: .w500, fontSize: 32),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: AspectRatio(
+                        aspectRatio: 1.10,
+                        child: Container(
+                          alignment: .center,
+                          decoration: BoxDecoration(
+                            color: Color(0xFFFF9500),
+                            borderRadius: .circular(60),
+                          ),
+                          child: Text(
+                            '-',
+                            style: TextStyle(
+                              fontWeight: .w500,
+                              fontSize: 48,
+                              color: Colors.white,
                             ),
                           ),
                         ),
                       ),
-                      Expanded(
-                        child: AspectRatio(
-                          aspectRatio: 1,
-                          child: Container(
-                            alignment: .center,
-                            decoration: BoxDecoration(
-                              color: Color(0xFFFF9500),
-                              shape: .circle,
-                            ),
-                            child: Text(
-                              '÷',
-                              style: TextStyle(
-                                fontWeight: .w500,
-                                fontSize: 48,
-                                color: Colors.white,
-                              ),
+                    ),
+                  ],
+                ),
+                Row(
+                  spacing: 12,
+                  children: [
+                    Expanded(
+                      child: AspectRatio(
+                        aspectRatio: 1.10,
+                        child: Container(
+                          alignment: .center,
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.onPrimary,
+                            borderRadius: .circular(60),
+                          ),
+                          child: Text(
+                            '1',
+                            style: TextStyle(fontWeight: .w500, fontSize: 32),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: AspectRatio(
+                        aspectRatio: 1.10,
+                        child: Container(
+                          alignment: .center,
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.onPrimary,
+                            borderRadius: .circular(60),
+                          ),
+                          child: Text(
+                            '2',
+                            style: TextStyle(fontWeight: .w500, fontSize: 32),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: AspectRatio(
+                        aspectRatio: 1.10,
+                        child: Container(
+                          alignment: .center,
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.onPrimary,
+                            borderRadius: .circular(60),
+                          ),
+                          child: Text(
+                            '3',
+                            style: TextStyle(fontWeight: .w500, fontSize: 32),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: AspectRatio(
+                        aspectRatio: 1.10,
+                        child: Container(
+                          alignment: .center,
+                          decoration: BoxDecoration(
+                            color: Color(0xFFFF9500),
+                            borderRadius: .circular(60),
+                          ),
+                          child: Text(
+                            '+',
+                            style: TextStyle(
+                              fontWeight: .w500,
+                              fontSize: 48,
+                              color: Colors.white,
                             ),
                           ),
                         ),
                       ),
-                    ],
-                  ),
-                  Row(
-                    spacing: 12,
-                    children: [
-                      Expanded(
-                        child: AspectRatio(
-                          aspectRatio: 1,
-                          child: Container(
-                            alignment: .center,
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.onPrimary,
-                              shape: .circle,
-                            ),
-                            child: Text(
-                              '7',
-                              style: TextStyle(fontWeight: .w500, fontSize: 32),
+                    ),
+                  ],
+                ),
+                Row(
+                  spacing: 12,
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: AspectRatio(
+                        aspectRatio: 2.25,
+                        child: Container(
+                          alignment: .center,
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.onPrimary,
+                            borderRadius: .circular(60),
+                          ),
+                          child: Text(
+                            '0',
+                            style: TextStyle(fontWeight: .w500, fontSize: 32),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: AspectRatio(
+                        aspectRatio: 1.10,
+                        child: Container(
+                          alignment: .center,
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.onPrimary,
+                            borderRadius: .circular(60),
+                          ),
+                          child: Text(
+                            '.',
+                            style: TextStyle(fontWeight: .w500, fontSize: 32),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: AspectRatio(
+                        aspectRatio: 1.10,
+                        child: Container(
+                          alignment: .center,
+                          decoration: BoxDecoration(
+                            color: Color(0xFFFF9500),
+                            borderRadius: .circular(60),
+                          ),
+                          child: Text(
+                            '=',
+                            style: TextStyle(
+                              fontWeight: .w500,
+                              fontSize: 48,
+                              color: Colors.white,
                             ),
                           ),
                         ),
                       ),
-                      Expanded(
-                        child: AspectRatio(
-                          aspectRatio: 1,
-                          child: Container(
-                            alignment: .center,
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.onPrimary,
-                              shape: .circle,
-                            ),
-                            child: Text(
-                              '8',
-                              style: TextStyle(fontWeight: .w500, fontSize: 32),
-                            ),
-                          ),
-                        ),
-                      ),
-                      Expanded(
-                        child: AspectRatio(
-                          aspectRatio: 1,
-                          child: Container(
-                            alignment: .center,
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.onPrimary,
-                              shape: .circle,
-                            ),
-                            child: Text(
-                              '9',
-                              style: TextStyle(fontWeight: .w500, fontSize: 32),
-                            ),
-                          ),
-                        ),
-                      ),
-                      Expanded(
-                        child: AspectRatio(
-                          aspectRatio: 1,
-                          child: Container(
-                            alignment: .center,
-                            decoration: BoxDecoration(
-                              color: Color(0xFFFF9500),
-                              shape: .circle,
-                            ),
-                            child: Text(
-                              '×',
-                              style: TextStyle(
-                                fontWeight: .w500,
-                                fontSize: 48,
-                                color: Colors.white,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  Row(
-                    spacing: 12,
-                    children: [
-                      Expanded(
-                        child: AspectRatio(
-                          aspectRatio: 1,
-                          child: Container(
-                            alignment: .center,
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.onPrimary,
-                              shape: .circle,
-                            ),
-                            child: Text(
-                              '4',
-                              style: TextStyle(fontWeight: .w500, fontSize: 32),
-                            ),
-                          ),
-                        ),
-                      ),
-                      Expanded(
-                        child: AspectRatio(
-                          aspectRatio: 1,
-                          child: Container(
-                            alignment: .center,
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.onPrimary,
-                              shape: .circle,
-                            ),
-                            child: Text(
-                              '5',
-                              style: TextStyle(fontWeight: .w500, fontSize: 32),
-                            ),
-                          ),
-                        ),
-                      ),
-                      Expanded(
-                        child: AspectRatio(
-                          aspectRatio: 1,
-                          child: Container(
-                            alignment: .center,
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.onPrimary,
-                              shape: .circle,
-                            ),
-                            child: Text(
-                              '6',
-                              style: TextStyle(fontWeight: .w500, fontSize: 32),
-                            ),
-                          ),
-                        ),
-                      ),
-                      Expanded(
-                        child: AspectRatio(
-                          aspectRatio: 1,
-                          child: Container(
-                            alignment: .center,
-                            decoration: BoxDecoration(
-                              color: Color(0xFFFF9500),
-                              shape: .circle,
-                            ),
-                            child: Text(
-                              '-',
-                              style: TextStyle(
-                                fontWeight: .w500,
-                                fontSize: 48,
-                                color: Colors.white,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  Row(
-                    spacing: 12,
-                    children: [
-                      Expanded(
-                        child: AspectRatio(
-                          aspectRatio: 1,
-                          child: Container(
-                            alignment: .center,
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.onPrimary,
-                              shape: .circle,
-                            ),
-                            child: Text(
-                              '1',
-                              style: TextStyle(fontWeight: .w500, fontSize: 32),
-                            ),
-                          ),
-                        ),
-                      ),
-                      Expanded(
-                        child: AspectRatio(
-                          aspectRatio: 1,
-                          child: Container(
-                            alignment: .center,
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.onPrimary,
-                              shape: .circle,
-                            ),
-                            child: Text(
-                              '2',
-                              style: TextStyle(fontWeight: .w500, fontSize: 32),
-                            ),
-                          ),
-                        ),
-                      ),
-                      Expanded(
-                        child: AspectRatio(
-                          aspectRatio: 1,
-                          child: Container(
-                            alignment: .center,
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.onPrimary,
-                              shape: .circle,
-                            ),
-                            child: Text(
-                              '3',
-                              style: TextStyle(fontWeight: .w500, fontSize: 32),
-                            ),
-                          ),
-                        ),
-                      ),
-                      Expanded(
-                        child: AspectRatio(
-                          aspectRatio: 1,
-                          child: Container(
-                            alignment: .center,
-                            decoration: BoxDecoration(
-                              color: Color(0xFFFF9500),
-                              shape: .circle,
-                            ),
-                            child: Text(
-                              '+',
-                              style: TextStyle(
-                                fontWeight: .w500,
-                                fontSize: 48,
-                                color: Colors.white,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  Row(
-                    spacing: 12,
-                    children: [
-                      Expanded(
-                        flex: 2,
-                        child: AspectRatio(
-                          aspectRatio: 2,
-                          child: Container(
-                            alignment: .center,
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.onPrimary,
-                              borderRadius: .circular(60),
-                            ),
-                            child: Text(
-                              '0',
-                              style: TextStyle(fontWeight: .w500, fontSize: 32),
-                            ),
-                          ),
-                        ),
-                      ),
-                      Expanded(
-                        child: AspectRatio(
-                          aspectRatio: 1,
-                          child: Container(
-                            alignment: .center,
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.onPrimary,
-                              shape: .circle,
-                            ),
-                            child: Text(
-                              '.',
-                              style: TextStyle(fontWeight: .w500, fontSize: 32),
-                            ),
-                          ),
-                        ),
-                      ),
-                      Expanded(
-                        child: AspectRatio(
-                          aspectRatio: 1,
-                          child: Container(
-                            alignment: .center,
-                            decoration: BoxDecoration(
-                              color: Color(0xFFFF9500),
-                              shape: .circle,
-                            ),
-                            child: Text(
-                              '=',
-                              style: TextStyle(
-                                fontWeight: .w500,
-                                fontSize: 48,
-                                color: Colors.white,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
+                    ),
+                  ],
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

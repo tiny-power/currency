@@ -1,5 +1,6 @@
 // ignore_for_file: use_build_context_synchronously
 import 'package:currency/providers/currency_model.dart';
+import 'package:currency/providers/recorder_model.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -36,7 +37,10 @@ class _NewEventPageState extends State<NewEventPage> with RouteAware {
     routeObserver.subscribe(this, ModalRoute.of(context)!);
   }
 
-  void onDetailTap() {
+  void onDetailTap(Map<dynamic, dynamic> data) {
+    final recorderModel = Provider.of<RecorderModel>(context, listen: false);
+    double value = 1.12;
+    recorderModel.insert(data['name'], data['desc'], '12', value);
     context.go('/');
   }
 
@@ -62,7 +66,7 @@ class _NewEventPageState extends State<NewEventPage> with RouteAware {
                 itemBuilder: (context, index) {
                   return GestureDetector(
                     behavior: .opaque,
-                    onTap: () => onDetailTap(),
+                    onTap: () => onDetailTap(currencyModel.list[index]),
                     child: Container(
                       padding: .only(left: 12, right: 12, top: 2, bottom: 2),
                       child: Row(
