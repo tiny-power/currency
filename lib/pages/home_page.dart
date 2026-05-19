@@ -201,32 +201,23 @@ class _HomePageState extends State<HomePage> with RouteAware {
         Expression exp = p.parse(input);
         var evaluator = RealEvaluator();
         num value = evaluator.evaluate(exp);
-        if (value == value.toInt()) {
-          controller.text = value.toInt().toString();
-        } else {
-          controller.text = formatter.format(value);
-        }
+        setState(() {
+          selectValue = value.toDouble();
+        });
+        controller.text = controller.text + key;
       } catch (e) {
         controller.text = controller.text + key;
         e.toString();
       }
     }
-    String inputValue = controller.text;
-    if (controller.text != '') {
-      inputValue = controller.text;
-    } else {
-      inputValue = '0';
+    if (controller.text == '') {
+      setState(() {
+        selectValue = 0;
+      });
     }
     setState(() {
       selectName = switchName;
     });
-    try {
-      setState(() {
-        selectValue = double.parse(inputValue);
-      });
-    } catch (e) {
-      e.toString();
-    }
   }
 
   Widget buildAmount(String name) {
@@ -294,7 +285,7 @@ class _HomePageState extends State<HomePage> with RouteAware {
                 decoration: BoxDecoration(
                   borderRadius: .circular(12),
                   color: selectIndex == index
-                      ? Color(0xFFF3DEBD)
+                      ? Color(0xFFF2A33C)
                       : Theme.of(context).colorScheme.onPrimary,
                 ),
                 child: Row(
@@ -304,33 +295,26 @@ class _HomePageState extends State<HomePage> with RouteAware {
                       padding: .all(8),
                       decoration: BoxDecoration(
                         borderRadius: .circular(12),
-                        color: Theme.of(context).colorScheme.secondary,
+                        color: selectIndex == index
+                            ? Theme.of(
+                                context,
+                              ).colorScheme.secondary.withOpacity(0.15)
+                            : Theme.of(
+                                context,
+                              ).colorScheme.secondary.withOpacity(0.75),
                       ),
                       child: Row(
                         spacing: 6,
                         children: [
-                          Container(
-                            decoration: BoxDecoration(
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Theme.of(
-                                    context,
-                                  ).colorScheme.outlineVariant,
-                                  blurRadius: 8,
-                                  offset: Offset(0, 4),
-                                ),
-                              ],
-                            ),
-                            child: ClipRRect(
-                              borderRadius: .circular(6),
-                              child: Image.asset(
-                                'assets/finance/${currencyModel.list[index]['name']}.webp',
-                                width: 32,
-                                height: 32,
-                                cacheWidth: 60,
-                                cacheHeight: 40,
-                                fit: .fill,
-                              ),
+                          ClipRRect(
+                            borderRadius: .circular(6),
+                            child: Image.asset(
+                              'assets/finance/${currencyModel.list[index]['name']}.webp',
+                              width: 32,
+                              height: 32,
+                              cacheWidth: 60,
+                              cacheHeight: 40,
+                              fit: .fill,
                             ),
                           ),
                           Column(
