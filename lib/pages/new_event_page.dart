@@ -54,7 +54,7 @@ class _NewEventPageState extends State<NewEventPage> with RouteAware {
         child: Consumer<CurrencyModel>(
           builder: (context, currencyModel, child) {
             return Container(
-              margin: .only(top: 12, bottom: 12),
+              margin: .only(top: 6),
               child: ListView.separated(
                 itemCount: currencyModel.list.length,
                 cacheExtent: 56,
@@ -83,7 +83,7 @@ class _NewEventPageState extends State<NewEventPage> with RouteAware {
                               ],
                             ),
                             child: ClipRRect(
-                              borderRadius: .circular(6),
+                              borderRadius: .circular(4),
                               child: Image.asset(
                                 'assets/finance/${currencyModel.list[index]['name']}.webp',
                                 width: 60,

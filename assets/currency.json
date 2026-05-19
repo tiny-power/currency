@@ -48,5 +48,185 @@
         "name": "USD",
         "desc": "US Dollar",
         "status": 1
+    },
+    {
+        "name": "EUR",
+        "desc": "Euro",
+        "status": 2
+    },
+    {
+        "name": "GBP",
+        "desc": "British Pound",
+        "status": 2
+    },
+    {
+        "name": "JPY",
+        "desc": "Japanese Yen",
+        "status": 2
+    },
+    {
+        "name": "CHF",
+        "desc": "Swiss Franc",
+        "status": 2
+    },
+    {
+        "name": "CAD",
+        "desc": "Canadian Dollar",
+        "status": 2
+    },
+    {
+        "name": "INR",
+        "desc": "Indian Rupee",
+        "status": 2
+    },
+    {
+        "name": "KRW",
+        "desc": "South Korean Won",
+        "status": 2
+    },
+    {
+        "name": "MXN",
+        "desc": "Mexican Peso",
+        "status": 2
+    },
+    {
+        "name": "BRL",
+        "desc": "Brazilian Real",
+        "status": 2
+    },
+    {
+        "name": "ARS",
+        "desc": "Argentine Peso",
+        "status": 2
+    },
+    {
+        "name": "CLP",
+        "desc": "Chilean Peso",
+        "status": 2
+    },
+    {
+        "name": "COP",
+        "desc": "Colombian Peso",
+        "status": 2
+    },
+    {
+        "name": "PEN",
+        "desc": "Peruvian Sol",
+        "status": 2
+    },
+    {
+        "name": "SEK",
+        "desc": "Swedish Krona",
+        "status": 2
+    },
+    {
+        "name": "NOK",
+        "desc": "Norwegian Krona",
+        "status": 2
+    },
+    {
+        "name": "DKK",
+        "desc": "Danish Krona",
+        "status": 2
+    },
+    {
+        "name": "ISK",
+        "desc": "Icelandic Krona",
+        "status": 2
+    },
+    {
+        "name": "PLN",
+        "desc": "Polish Zloty",
+        "status": 2
+    },
+    {
+        "name": "CZK",
+        "desc": "Czech Koruna",
+        "status": 2
+    },
+    {
+        "name": "HUF",
+        "desc": "Hungarian Forint",
+        "status": 2
+    },
+    {
+        "name": "RON",
+        "desc": "Romanian Leu",
+        "status": 2
+    },
+    {
+        "name": "TRY",
+        "desc": "Turkish Lira",
+        "status": 2
+    },
+    {
+        "name": "ILS",
+        "desc": "Israeli Shekel",
+        "status": 2
+    },
+    {
+        "name": "AED",
+        "desc": "UAE Dirham",
+        "status": 2
+    },
+    {
+        "name": "SAR",
+        "desc": "Saudi Riyal",
+        "status": 2
+    },
+    {
+        "name": "QAR",
+        "desc": "Qatari Riyal",
+        "status": 2
+    },
+    {
+        "name": "EGP",
+        "desc": "Egyptian Pound",
+        "status": 2
+    },
+    {
+        "name": "ZAR",
+        "desc": "South African Rand",
+        "status": 2
+    },
+    {
+        "name": "NGN",
+        "desc": "Nigerian Naira",
+        "status": 2
+    },
+    {
+        "name": "KES",
+        "desc": "Kenyan Shilling",
+        "status": 2
+    },
+    {
+        "name": "MAD",
+        "desc": "Moroccan Dirham",
+        "status": 2
+    },
+    {
+        "name": "THB",
+        "desc": "Thai Baht",
+        "status": 2
+    },
+    {
+        "name": "VND",
+        "desc": "Vietnamese Dong",
+        "status": 2
+    },
+    {
+        "name": "PKR",
+        "desc": "Pakistani Rupee",
+        "status": 2
+    },
+    {
+        "name": "BDT",
+        "desc": "Bangladeshi Taka",
+        "status": 2
+    },
+    {
+        "name": "UAH",
+        "desc": "Ukrainian Hryvnia",
+        "status": 2
     }
 ]
