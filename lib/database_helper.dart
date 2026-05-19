@@ -26,7 +26,7 @@ class DatabaseHelper {
     final List<dynamic> jsonList = jsonDecode(commandContent);
     try {
       await db.execute(
-        'CREATE TABLE Currency (id INTEGER PRIMARY KEY, name TEXT, desc TEXT, status TINYINT)',
+        'CREATE TABLE Currency (id INTEGER PRIMARY KEY, name TEXT, desc TEXT, symbol TEXT, status TINYINT)',
       );
       var batch = db.batch();
       for (var item in jsonList) {

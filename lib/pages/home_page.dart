@@ -354,7 +354,25 @@ class _HomePageState extends State<HomePage> with RouteAware {
                       ),
                     ),
                     Expanded(
-                      child: buildAmount(currencyModel.list[index]['name']),
+                      child: Row(
+                        mainAxisAlignment: .end,
+                        spacing: 4,
+                        children: [
+                          Expanded(
+                            child: buildAmount(
+                              currencyModel.list[index]['name'],
+                            ),
+                          ),
+                          Text(
+                            currencyModel.list[index]['symbol'],
+                            style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: .bold,
+                              color: Theme.of(context).colorScheme.outline,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
