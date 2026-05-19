@@ -1,12 +1,8 @@
 {
-  "app_name": "LastTime",
-  "slogan": "Śledź, kiedy ostatnio coś zrobiłeś",
+  "app_name": "FXConvert",
   "delete": "Usuń",
   "edit": "Edytuj",
-  "never_logged": "Nigdy nie zapisano",
-  "replace": "Zastąp",
-  "new_event": "Nowe wydarzenie",
-  "edit_event": "Edytuj wydarzenie",
-  "new_icon": "Nowa ikona",
-  "custom_event": "Własne wydarzenie"
+  "add_currency": "Dodaj walutę",
+  "choose_currency": "Wybierz walutę",
+  "change_currency": "Zmień walutę"
 }

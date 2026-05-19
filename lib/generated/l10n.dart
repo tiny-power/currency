@@ -78,6 +78,26 @@ class S {
       args: [],
     );
   }
+
+  /// `Choose Currency`
+  String get choose_currency {
+    return Intl.message(
+      'Choose Currency',
+      name: 'choose_currency',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Change Currency`
+  String get change_currency {
+    return Intl.message(
+      'Change Currency',
+      name: 'change_currency',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

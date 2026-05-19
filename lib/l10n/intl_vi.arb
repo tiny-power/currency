@@ -1,12 +1,8 @@
 {
-  "app_name": "LastTime",
-  "slogan": "Theo dõi lần cuối bạn làm điều gì đó",
+  "app_name": "FXConvert",
   "delete": "Xóa",
   "edit": "Chỉnh sửa",
-  "never_logged": "Chưa từng ghi lại",
-  "replace": "Thay thế",
-  "new_event": "Sự kiện mới",
-  "edit_event": "Chỉnh sửa sự kiện",
-  "new_icon": "Biểu tượng mới",
-  "custom_event": "Sự kiện tùy chỉnh"
+  "add_currency": "Thêm tiền tệ",
+  "choose_currency": "Chọn tiền tệ",
+  "change_currency": "Đổi tiền tệ"
 }

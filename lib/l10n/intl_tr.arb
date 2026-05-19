@@ -1,12 +1,8 @@
 {
-  "app_name": "LastTime",
-  "slogan": "Bir şeyi en son ne zaman yaptığını takip et",
+  "app_name": "FXConvert",
   "delete": "Sil",
   "edit": "Düzenle",
-  "never_logged": "Hiç kaydedilmedi",
-  "replace": "Değiştir",
-  "new_event": "Yeni etkinlik",
-  "edit_event": "Etkinliği düzenle",
-  "new_icon": "Yeni simge",
-  "custom_event": "Özel etkinlik"
+  "add_currency": "Para Birimi Ekle",
+  "choose_currency": "Para Birimi Seç",
+  "change_currency": "Para Birimini Değiştir"
 }

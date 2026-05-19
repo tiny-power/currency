@@ -1,12 +1,8 @@
 {
-  "app_name": "LastTime",
-  "slogan": "Jejak kali terakhir anda melakukan sesuatu",
+  "app_name": "FXConvert",
   "delete": "Padam",
   "edit": "Edit",
-  "never_logged": "Belum pernah direkod",
-  "replace": "Ganti",
-  "new_event": "Acara baharu",
-  "edit_event": "Edit acara",
-  "new_icon": "Ikon baharu",
-  "custom_event": "Acara tersuai"
+  "add_currency": "Tambah Mata Wang",
+  "choose_currency": "Pilih Mata Wang",
+  "change_currency": "Tukar Mata Wang"
 }

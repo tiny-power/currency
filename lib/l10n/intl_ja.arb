@@ -1,12 +1,8 @@
 {
-  "app_name": "LastTime",
-  "slogan": "最後にいつ行ったかを記録",
+  "app_name": "FXConvert",
   "delete": "削除",
   "edit": "編集",
-  "never_logged": "未記録",
-  "replace": "交換",
-  "new_event": "新しいイベント",
-  "edit_event": "イベントを編集",
-  "new_icon": "新しいアイコン",
-  "custom_event": "カスタムイベント"
+  "add_currency": "通貨を追加",
+  "choose_currency": "通貨を選択",
+  "change_currency": "通貨を変更"
 }

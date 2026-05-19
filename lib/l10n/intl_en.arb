@@ -2,5 +2,7 @@
     "app_name": "FXConvert",
     "delete": "Delete",
     "edit": "Edit",
-    "add_currency": "Add Currency"   
+    "add_currency": "Add Currency",
+    "choose_currency": "Choose Currency",
+    "change_currency": "Change Currency"
 }

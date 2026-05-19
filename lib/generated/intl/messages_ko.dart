@@ -22,7 +22,10 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
-    "app_name": MessageLookupByLibrary.simpleMessage("LastTime"),
+    "add_currency": MessageLookupByLibrary.simpleMessage("통화 추가"),
+    "app_name": MessageLookupByLibrary.simpleMessage("FXConvert"),
+    "change_currency": MessageLookupByLibrary.simpleMessage("통화 변경"),
+    "choose_currency": MessageLookupByLibrary.simpleMessage("통화 선택"),
     "delete": MessageLookupByLibrary.simpleMessage("삭제"),
     "edit": MessageLookupByLibrary.simpleMessage("편집"),
   };

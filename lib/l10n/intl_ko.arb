@@ -1,12 +1,8 @@
 {
-  "app_name": "LastTime",
-  "slogan": "마지막으로 한 일을 기록하세요",
+  "app_name": "FXConvert",
   "delete": "삭제",
   "edit": "편집",
-  "never_logged": "기록 없음",
-  "replace": "교체",
-  "new_event": "새 이벤트",
-  "edit_event": "이벤트 편집",
-  "new_icon": "새 아이콘",
-  "custom_event": "사용자 정의 이벤트"
+  "add_currency": "통화 추가",
+  "choose_currency": "통화 선택",
+  "change_currency": "통화 변경"
 }

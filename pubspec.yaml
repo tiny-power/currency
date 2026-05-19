@@ -51,10 +51,9 @@ dependencies:
   url_launcher: ^6.3.2
   flutter_easyloading: ^3.0.5
   flutter_launcher_icons: ^0.14.4
-  purchases_flutter: ^9.15.1
-  purchases_ui_flutter: ^9.15.1
   shared_preferences: ^2.5.5
   math_expressions: ^3.1.0
+  connectivity_plus: ^7.1.1
 
 dev_dependencies:
   flutter_test:

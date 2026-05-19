@@ -2,13 +2,12 @@
 
 import 'dart:async';
 
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:currency/main.dart';
 import 'package:currency/providers/currency_model.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:intl/intl.dart';
 import 'package:math_expressions/math_expressions.dart';
-import 'package:purchases_flutter/purchases_flutter.dart';
-import 'package:purchases_ui_flutter/purchases_ui_flutter.dart';
 import 'package:currency/generated/l10n.dart';
 import 'package:currency/providers/purchage_model.dart';
 import 'package:currency/routes/app_routes.dart';
@@ -25,6 +24,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> with RouteAware {
+  StreamSubscription<List<ConnectivityResult>>? subscription;
   final TextEditingController controller = TextEditingController();
   int selectIndex = 0;
   String selectName = 'AUD';
@@ -40,7 +40,13 @@ class _HomePageState extends State<HomePage> with RouteAware {
     currencyModel.queryData(1);
     getBaseRate();
     super.initState();
-    purchasesListener();
+    subscription = Connectivity().onConnectivityChanged.listen((
+      List<ConnectivityResult> result,
+    ) {
+      if (!result.contains(ConnectivityResult.none)) {
+        getBaseRate();
+      }
+    });
   }
 
   Future<void> initRate() async {
@@ -80,30 +86,9 @@ class _HomePageState extends State<HomePage> with RouteAware {
     }
   }
 
-  void purchasesListener() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      Purchases.addCustomerInfoUpdateListener((customerInfo) {
-        bool isPro =
-            customerInfo.entitlements.all["FxConvert Pro"]?.isActive ?? false;
-        if (isPro) {
-          final purchageModel = Provider.of<PurchageModel>(
-            context,
-            listen: false,
-          );
-          purchageModel.evaluate(true);
-        } else {
-          final purchageModel = Provider.of<PurchageModel>(
-            context,
-            listen: false,
-          );
-          purchageModel.evaluate(false);
-        }
-      });
-    });
-  }
-
   @override
   void dispose() {
+    subscription?.cancel();
     routeObserver.unsubscribe(this);
     super.dispose();
   }
@@ -147,10 +132,6 @@ class _HomePageState extends State<HomePage> with RouteAware {
       switchName = name;
     });
     controller.text = '';
-  }
-
-  Future<void> _onPruchage() async {
-    await RevenueCatUI.presentPaywall();
   }
 
   void keyTap(String key) {
@@ -378,10 +359,6 @@ class _HomePageState extends State<HomePage> with RouteAware {
         title: Text(S.current.app_name, style: TextStyle(fontSize: 18)),
         centerTitle: true,
         elevation: 0,
-        leading: IconButton(
-          onPressed: _onPruchage,
-          icon: Icon(Icons.diamond_outlined, color: Color(0xFFFACC15)),
-        ),
         actions: [IconButton(onPressed: _onPressed, icon: Icon(Icons.add))],
       ),
       body: Column(

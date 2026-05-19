@@ -1,12 +1,8 @@
 {
-  "app_name": "LastTime",
-  "slogan": "ติดตามว่าคุณทำสิ่งนั้นครั้งล่าสุดเมื่อไหร่",
+  "app_name": "FXConvert",
   "delete": "ลบ",
   "edit": "แก้ไข",
-  "never_logged": "ไม่เคยบันทึก",
-  "replace": "เปลี่ยน",
-  "new_event": "เหตุการณ์ใหม่",
-  "edit_event": "แก้ไขเหตุการณ์",
-  "new_icon": "ไอคอนใหม่",
-  "custom_event": "เหตุการณ์กำหนดเอง"
+  "add_currency": "เพิ่มสกุลเงิน",
+  "choose_currency": "เลือกสกุลเงิน",
+  "change_currency": "เปลี่ยนสกุลเงิน"
 }

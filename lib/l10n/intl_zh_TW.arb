@@ -1,12 +1,8 @@
 {
-  "app_name": "LastTime",
-  "slogan": "記錄你上次做某件事的時間",
+  "app_name": "FXConvert",
   "delete": "刪除",
   "edit": "編輯",
-  "never_logged": "從未記錄",
-  "replace": "更換",
-  "new_event": "新事件",
-  "edit_event": "編輯事件",
-  "new_icon": "新圖示",
-  "custom_event": "自訂事件"
+  "add_currency": "新增貨幣",
+  "choose_currency": "選擇貨幣",
+  "change_currency": "更改貨幣"
 }

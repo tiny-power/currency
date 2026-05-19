@@ -2,5 +2,7 @@
   "app_name": "FXConvert",
   "delete": "删除",
   "edit": "编辑",
-  "add_currency": "Add Currency"
+  "add_currency": "添加货币",
+  "choose_currency": "选择货币",
+  "change_currency": "更改货币"
 }

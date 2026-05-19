@@ -22,8 +22,10 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
-    "add_currency": MessageLookupByLibrary.simpleMessage("Add Currency"),
+    "add_currency": MessageLookupByLibrary.simpleMessage("添加货币"),
     "app_name": MessageLookupByLibrary.simpleMessage("FXConvert"),
+    "change_currency": MessageLookupByLibrary.simpleMessage("更改货币"),
+    "choose_currency": MessageLookupByLibrary.simpleMessage("选择货币"),
     "delete": MessageLookupByLibrary.simpleMessage("删除"),
     "edit": MessageLookupByLibrary.simpleMessage("编辑"),
   };
