@@ -6,6 +6,7 @@ import 'package:currency/main.dart';
 import 'package:currency/providers/currency_model.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:intl/intl.dart';
+import 'package:math_expressions/math_expressions.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:purchases_ui_flutter/purchases_ui_flutter.dart';
 import 'package:currency/generated/l10n.dart';
@@ -163,19 +164,54 @@ class _HomePageState extends State<HomePage> with RouteAware {
     } else if (key == 'C') {
       controller.text = '';
     } else if (key == '%') {
-      controller.text = '';
-    } else if (key == '÷') {
-      controller.text = '';
-    } else if (key == '×') {
-      controller.text = '';
-    } else if (key == '-') {
-      controller.text = '';
-    } else if (key == '+') {
-      controller.text = '';
-    } else if (key == '=') {
-      controller.text = '';
-    } else {
       controller.text = controller.text + key;
+    } else if (key == '÷') {
+      controller.text = controller.text + key;
+    } else if (key == '×') {
+      controller.text = controller.text + key;
+    } else if (key == '-') {
+      controller.text = controller.text + key;
+    } else if (key == '+') {
+      controller.text = controller.text + key;
+    } else if (key == '=') {
+      try {
+        String input = controller.text
+            .replaceAll('÷', '/')
+            .replaceAll('×', '*')
+            .replaceAll('%', '/100');
+        ExpressionParser p = GrammarParser();
+        Expression exp = p.parse(input);
+        var evaluator = RealEvaluator();
+        num value = evaluator.evaluate(exp);
+        if (value == value.toInt()) {
+          controller.text = value.toInt().toString();
+        } else {
+          controller.text = formatter.format(value);
+        }
+      } catch (e) {
+        e.toString();
+      }
+    } else if (key == '.') {
+      controller.text = controller.text + key;
+    } else {
+      try {
+        String input = (controller.text + key)
+            .replaceAll('÷', '/')
+            .replaceAll('×', '*')
+            .replaceAll('%', '/100');
+        ExpressionParser p = GrammarParser();
+        Expression exp = p.parse(input);
+        var evaluator = RealEvaluator();
+        num value = evaluator.evaluate(exp);
+        if (value == value.toInt()) {
+          controller.text = value.toInt().toString();
+        } else {
+          controller.text = formatter.format(value);
+        }
+      } catch (e) {
+        controller.text = controller.text + key;
+        e.toString();
+      }
     }
     String inputValue = controller.text;
     if (controller.text != '') {
@@ -185,26 +221,40 @@ class _HomePageState extends State<HomePage> with RouteAware {
     }
     setState(() {
       selectName = switchName;
-      selectValue = double.parse(inputValue);
     });
+    try {
+      setState(() {
+        selectValue = double.parse(inputValue);
+      });
+    } catch (e) {
+      e.toString();
+    }
   }
 
   Widget buildAmount(String name) {
     bool isTure = rates[name] != null && rates[selectName] != null;
     if (isTure) {
-      double formatterValue = rates[name] * selectValue / rates[selectName];
-      if (formatterValue == formatterValue.toInt()) {
+      if (name == selectName && controller.text != '') {
         return Text(
-          formatterValue.toInt().toString(),
+          controller.text,
           textAlign: .right,
           style: TextStyle(fontSize: 32, fontWeight: .bold),
         );
       } else {
-        return Text(
-          formatter.format(formatterValue),
-          textAlign: .right,
-          style: TextStyle(fontSize: 32, fontWeight: .bold),
-        );
+        double formatterValue = rates[name] * selectValue / rates[selectName];
+        if (formatterValue == formatterValue.toInt()) {
+          return Text(
+            formatterValue.toInt().toString(),
+            textAlign: .right,
+            style: TextStyle(fontSize: 32, fontWeight: .bold),
+          );
+        } else {
+          return Text(
+            formatter.format(formatterValue),
+            textAlign: .right,
+            style: TextStyle(fontSize: 32, fontWeight: .bold),
+          );
+        }
       }
     } else {
       return Text(
@@ -230,9 +280,8 @@ class _HomePageState extends State<HomePage> with RouteAware {
                 motion: const DrawerMotion(),
                 children: [
                   SlidableAction(
-                    onPressed: (context) => deleteById(
-                      currencyModel.list[index]["id"]
-                    ),
+                    onPressed: (context) =>
+                        deleteById(currencyModel.list[index]["id"]),
                     backgroundColor: Color(0xFFFE4A49),
                     foregroundColor: Colors.white,
                     icon: Icons.delete,
