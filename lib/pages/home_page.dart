@@ -1,10 +1,12 @@
 // ignore_for_file: use_build_context_synchronously, deprecated_member_use
 
 import 'dart:async';
+import 'dart:io';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:currency/main.dart';
 import 'package:currency/providers/currency_model.dart';
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:intl/intl.dart';
 import 'package:math_expressions/math_expressions.dart';
@@ -31,9 +33,11 @@ class _HomePageState extends State<HomePage> with RouteAware {
   double selectValue = 0;
   Map<String, dynamic> rates = {};
   final formatter = NumberFormat('#,##0.00');
+  bool ipad = false;
 
   @override
   void initState() {
+    isIpad();
     initRate();
     final currencyModel = Provider.of<CurrencyModel>(context, listen: false);
     currencyModel.queryData(1);
@@ -46,6 +50,20 @@ class _HomePageState extends State<HomePage> with RouteAware {
         getBaseRate();
       }
     });
+  }
+
+  void isIpad() async {
+    if (Platform.isAndroid) {
+      setState(() {
+        ipad = MediaQuery.of(context).size.shortestSide >= 600;
+      });
+    } else {
+      final deviceInfo = DeviceInfoPlugin();
+      final iosInfo = await deviceInfo.iosInfo;
+      setState(() {
+        ipad = iosInfo.model.toLowerCase().contains('ipad');
+      });
+    }
   }
 
   Future<void> initRate() async {
@@ -351,6 +369,7 @@ class _HomePageState extends State<HomePage> with RouteAware {
 
   @override
   Widget build(BuildContext context) {
+    Orientation orientation = MediaQuery.of(context).orientation;
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.secondary,
       appBar: AppBar(
@@ -382,7 +401,9 @@ class _HomePageState extends State<HomePage> with RouteAware {
                       child: GestureDetector(
                         onTap: () => keyTap('backspace'),
                         child: AspectRatio(
-                          aspectRatio: 1.10,
+                          aspectRatio: ipad
+                              ? (orientation == Orientation.portrait ? 2.5 : 4)
+                              : 1.10,
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
@@ -404,7 +425,9 @@ class _HomePageState extends State<HomePage> with RouteAware {
                       child: GestureDetector(
                         onTap: () => keyTap('C'),
                         child: AspectRatio(
-                          aspectRatio: 1.10,
+                          aspectRatio: ipad
+                              ? (orientation == Orientation.portrait ? 2.5 : 4)
+                              : 1.10,
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
@@ -425,7 +448,9 @@ class _HomePageState extends State<HomePage> with RouteAware {
                       child: GestureDetector(
                         onTap: () => keyTap('%'),
                         child: AspectRatio(
-                          aspectRatio: 1.10,
+                          aspectRatio: ipad
+                              ? (orientation == Orientation.portrait ? 2.5 : 4)
+                              : 1.10,
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
@@ -446,7 +471,9 @@ class _HomePageState extends State<HomePage> with RouteAware {
                       child: GestureDetector(
                         onTap: () => keyTap('÷'),
                         child: AspectRatio(
-                          aspectRatio: 1.10,
+                          aspectRatio: ipad
+                              ? (orientation == Orientation.portrait ? 2.5 : 4)
+                              : 1.10,
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
@@ -474,7 +501,9 @@ class _HomePageState extends State<HomePage> with RouteAware {
                       child: GestureDetector(
                         onTap: () => keyTap('7'),
                         child: AspectRatio(
-                          aspectRatio: 1.10,
+                          aspectRatio: ipad
+                              ? (orientation == Orientation.portrait ? 2.5 : 4)
+                              : 1.10,
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
@@ -493,7 +522,9 @@ class _HomePageState extends State<HomePage> with RouteAware {
                       child: GestureDetector(
                         onTap: () => keyTap('8'),
                         child: AspectRatio(
-                          aspectRatio: 1.10,
+                          aspectRatio: ipad
+                              ? (orientation == Orientation.portrait ? 2.5 : 4)
+                              : 1.10,
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
@@ -512,7 +543,9 @@ class _HomePageState extends State<HomePage> with RouteAware {
                       child: GestureDetector(
                         onTap: () => keyTap('9'),
                         child: AspectRatio(
-                          aspectRatio: 1.10,
+                          aspectRatio: ipad
+                              ? (orientation == Orientation.portrait ? 2.5 : 4)
+                              : 1.10,
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
@@ -531,7 +564,9 @@ class _HomePageState extends State<HomePage> with RouteAware {
                       child: GestureDetector(
                         onTap: () => keyTap('×'),
                         child: AspectRatio(
-                          aspectRatio: 1.10,
+                          aspectRatio: ipad
+                              ? (orientation == Orientation.portrait ? 2.5 : 4)
+                              : 1.10,
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
@@ -559,7 +594,9 @@ class _HomePageState extends State<HomePage> with RouteAware {
                       child: GestureDetector(
                         onTap: () => keyTap('4'),
                         child: AspectRatio(
-                          aspectRatio: 1.10,
+                          aspectRatio: ipad
+                              ? (orientation == Orientation.portrait ? 2.5 : 4)
+                              : 1.10,
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
@@ -578,7 +615,9 @@ class _HomePageState extends State<HomePage> with RouteAware {
                       child: GestureDetector(
                         onTap: () => keyTap('5'),
                         child: AspectRatio(
-                          aspectRatio: 1.10,
+                          aspectRatio: ipad
+                              ? (orientation == Orientation.portrait ? 2.5 : 4)
+                              : 1.10,
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
@@ -597,7 +636,9 @@ class _HomePageState extends State<HomePage> with RouteAware {
                       child: GestureDetector(
                         onTap: () => keyTap('6'),
                         child: AspectRatio(
-                          aspectRatio: 1.10,
+                          aspectRatio: ipad
+                              ? (orientation == Orientation.portrait ? 2.5 : 4)
+                              : 1.10,
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
@@ -616,7 +657,9 @@ class _HomePageState extends State<HomePage> with RouteAware {
                       child: GestureDetector(
                         onTap: () => keyTap('-'),
                         child: AspectRatio(
-                          aspectRatio: 1.10,
+                          aspectRatio: ipad
+                              ? (orientation == Orientation.portrait ? 2.5 : 4)
+                              : 1.10,
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
@@ -644,7 +687,9 @@ class _HomePageState extends State<HomePage> with RouteAware {
                       child: GestureDetector(
                         onTap: () => keyTap('1'),
                         child: AspectRatio(
-                          aspectRatio: 1.10,
+                          aspectRatio: ipad
+                              ? (orientation == Orientation.portrait ? 2.5 : 4)
+                              : 1.10,
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
@@ -663,7 +708,9 @@ class _HomePageState extends State<HomePage> with RouteAware {
                       child: GestureDetector(
                         onTap: () => keyTap('2'),
                         child: AspectRatio(
-                          aspectRatio: 1.10,
+                          aspectRatio: ipad
+                              ? (orientation == Orientation.portrait ? 2.5 : 4)
+                              : 1.10,
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
@@ -682,7 +729,9 @@ class _HomePageState extends State<HomePage> with RouteAware {
                       child: GestureDetector(
                         onTap: () => keyTap('3'),
                         child: AspectRatio(
-                          aspectRatio: 1.10,
+                          aspectRatio: ipad
+                              ? (orientation == Orientation.portrait ? 2.5 : 4)
+                              : 1.10,
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
@@ -701,7 +750,9 @@ class _HomePageState extends State<HomePage> with RouteAware {
                       child: GestureDetector(
                         onTap: () => keyTap('+'),
                         child: AspectRatio(
-                          aspectRatio: 1.10,
+                          aspectRatio: ipad
+                              ? (orientation == Orientation.portrait ? 2.5 : 4)
+                              : 1.10,
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
@@ -730,7 +781,9 @@ class _HomePageState extends State<HomePage> with RouteAware {
                       child: GestureDetector(
                         onTap: () => keyTap('0'),
                         child: AspectRatio(
-                          aspectRatio: 2.25,
+                          aspectRatio: ipad
+                              ? (orientation == Orientation.portrait ? 5 : 8)
+                              : 2.25,
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
@@ -749,7 +802,9 @@ class _HomePageState extends State<HomePage> with RouteAware {
                       child: GestureDetector(
                         onTap: () => keyTap('.'),
                         child: AspectRatio(
-                          aspectRatio: 1.10,
+                          aspectRatio: ipad
+                              ? (orientation == Orientation.portrait ? 2.5 : 4)
+                              : 1.10,
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
@@ -768,7 +823,9 @@ class _HomePageState extends State<HomePage> with RouteAware {
                       child: GestureDetector(
                         onTap: () => keyTap('='),
                         child: AspectRatio(
-                          aspectRatio: 1.10,
+                          aspectRatio: ipad
+                              ? (orientation == Orientation.portrait ? 2.5 : 4)
+                              : 1.10,
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
