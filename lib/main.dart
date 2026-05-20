@@ -1,6 +1,7 @@
 // ignore_for_file: depend_on_referenced_packages, deprecated_member_use, prefer_typing_uninitialized_variables, strict_top_level_inference
 
 import 'dart:async';
+import 'dart:io';
 
 import 'package:currency/providers/banner_model.dart';
 import 'package:currency/providers/currency_model.dart';
@@ -16,6 +17,7 @@ import 'package:dio/dio.dart';
 import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:purchases_flutter/purchases_flutter.dart';
 import 'routes/app_routes.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:app_tracking_transparency/app_tracking_transparency.dart';
@@ -28,8 +30,21 @@ final dio = Dio();
 
 Future<void> main() async {
   WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
+  await initializeRevenueCat();
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
   runApp(const MyApp());
+}
+
+Future<void> initializeRevenueCat() async {
+  String apiKey;
+  if (Platform.isIOS) {
+    apiKey = 'appl_jWvcrHaKDyVsrBUoyPIXjzWRUhl';
+  } else if (Platform.isAndroid) {
+    apiKey = 'test_XeYidoxQMAQYnPozbbOgwXxrdaq';
+  } else {
+    throw UnsupportedError('Platform not supported');
+  }
+  await Purchases.configure(PurchasesConfiguration(apiKey));
 }
 
 class MyApp extends StatefulWidget {

@@ -6,7 +6,9 @@ import 'dart:io';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:currency/main.dart';
 import 'package:currency/providers/currency_model.dart';
+import 'package:currency/providers/purchage_model.dart';
 import 'package:device_info_plus/device_info_plus.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:intl/intl.dart';
 import 'package:math_expressions/math_expressions.dart';
@@ -15,6 +17,8 @@ import 'package:currency/routes/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:purchases_flutter/purchases_flutter.dart';
+import 'package:purchases_ui_flutter/purchases_ui_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class HomePage extends StatefulWidget {
@@ -43,6 +47,8 @@ class _HomePageState extends State<HomePage> with RouteAware {
     currencyModel.queryData(1);
     getBaseRate();
     super.initState();
+    purchasesListener();
+    initPruchage();
     subscription = Connectivity().onConnectivityChanged.listen((
       List<ConnectivityResult> result,
     ) {
@@ -50,6 +56,43 @@ class _HomePageState extends State<HomePage> with RouteAware {
         getBaseRate();
       }
     });
+  }
+
+  Future<void> initPruchage() async {
+    final purchageModel = Provider.of<PurchageModel>(context, listen: false);
+    if (!purchageModel.value) {
+      await RevenueCatUI.presentPaywall();
+    }
+  }
+
+  void purchasesListener() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      Purchases.addCustomerInfoUpdateListener((customerInfo) {
+        bool isPro =
+            customerInfo.entitlements.all["FxConvert Pro"]?.isActive ?? false;
+        if (isPro) {
+          final purchageModel = Provider.of<PurchageModel>(
+            context,
+            listen: false,
+          );
+          purchageModel.evaluate(true);
+        } else {
+          final purchageModel = Provider.of<PurchageModel>(
+            context,
+            listen: false,
+          );
+          purchageModel.evaluate(false);
+        }
+      });
+    });
+  }
+
+  Future<void> _onPruchage() async {
+    final purchageModel = Provider.of<PurchageModel>(context, listen: false);
+    if (purchageModel.value) {
+      EasyLoading.showToast('You have already purchased');
+    }
+    await RevenueCatUI.presentPaywall();
   }
 
   void isIpad() async {
@@ -394,6 +437,10 @@ class _HomePageState extends State<HomePage> with RouteAware {
         title: Text(S.current.app_name, style: TextStyle(fontSize: 18)),
         centerTitle: true,
         elevation: 0,
+        leading: IconButton(
+          onPressed: _onPruchage,
+          icon: Icon(Icons.diamond_outlined, color: Color(0xFFFACC15)),
+        ),
         actions: [IconButton(onPressed: _onPressed, icon: Icon(Icons.add))],
       ),
       body: Column(

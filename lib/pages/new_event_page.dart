@@ -1,11 +1,13 @@
 // ignore_for_file: use_build_context_synchronously
 import 'package:currency/providers/currency_model.dart';
+import 'package:currency/providers/purchage_model.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import 'package:flutter/material.dart';
 import 'package:currency/generated/l10n.dart';
 import 'package:currency/routes/app_routes.dart';
+import 'package:purchases_ui_flutter/purchases_ui_flutter.dart';
 
 class NewEventPage extends StatefulWidget {
   const NewEventPage({super.key});
@@ -36,10 +38,24 @@ class _NewEventPageState extends State<NewEventPage> with RouteAware {
     routeObserver.subscribe(this, ModalRoute.of(context)!);
   }
 
-  void onDetailTap(int id) {
-    final currencyModel = Provider.of<CurrencyModel>(context, listen: false);
-    currencyModel.update(id, 1);
-    context.go('/');
+  Future<void> onDetailTap(int id, int index) async {
+    if (index > 10) {
+      final purchageModel = Provider.of<PurchageModel>(context, listen: false);
+      if (purchageModel.value) {
+        final currencyModel = Provider.of<CurrencyModel>(
+          context,
+          listen: false,
+        );
+        currencyModel.update(id, 1);
+        context.go('/');
+      } else {
+        await RevenueCatUI.presentPaywall();
+      }
+    } else {
+      final currencyModel = Provider.of<CurrencyModel>(context, listen: false);
+      currencyModel.update(id, 1);
+      context.go('/');
+    }
   }
 
   @override
@@ -64,7 +80,8 @@ class _NewEventPageState extends State<NewEventPage> with RouteAware {
                 itemBuilder: (context, index) {
                   return GestureDetector(
                     behavior: .opaque,
-                    onTap: () => onDetailTap(currencyModel.list[index]['id']),
+                    onTap: () =>
+                        onDetailTap(currencyModel.list[index]['id'], index),
                     child: Container(
                       padding: .only(left: 12, right: 12, top: 2, bottom: 2),
                       child: Row(
