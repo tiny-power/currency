@@ -28,5 +28,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "choose_currency": MessageLookupByLibrary.simpleMessage("Chọn tiền tệ"),
     "delete": MessageLookupByLibrary.simpleMessage("Xóa"),
     "edit": MessageLookupByLibrary.simpleMessage("Chỉnh sửa"),
+    "search_currency": MessageLookupByLibrary.simpleMessage("Tìm kiếm tiền tệ"),
   };
 }

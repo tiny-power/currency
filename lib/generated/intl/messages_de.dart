@@ -30,5 +30,6 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "delete": MessageLookupByLibrary.simpleMessage("Löschen"),
     "edit": MessageLookupByLibrary.simpleMessage("Bearbeiten"),
+    "search_currency": MessageLookupByLibrary.simpleMessage("Währung suchen"),
   };
 }

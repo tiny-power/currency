@@ -98,6 +98,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Search Currency`
+  String get search_currency {
+    return Intl.message(
+      'Search Currency',
+      name: 'search_currency',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

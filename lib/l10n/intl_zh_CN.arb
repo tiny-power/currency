@@ -4,5 +4,6 @@
   "edit": "编辑",
   "add_currency": "添加货币",
   "choose_currency": "选择货币",
-  "change_currency": "更改货币"
+  "change_currency": "更改货币",
+  "search_currency": "搜索货币"
 }

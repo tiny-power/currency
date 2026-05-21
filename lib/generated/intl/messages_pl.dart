@@ -28,5 +28,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "choose_currency": MessageLookupByLibrary.simpleMessage("Wybierz walutę"),
     "delete": MessageLookupByLibrary.simpleMessage("Usuń"),
     "edit": MessageLookupByLibrary.simpleMessage("Edytuj"),
+    "search_currency": MessageLookupByLibrary.simpleMessage("Wyszukaj walutę"),
   };
 }

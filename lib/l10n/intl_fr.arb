@@ -4,5 +4,6 @@
   "edit": "Modifier",
   "add_currency": "Ajouter une devise",
   "choose_currency": "Choisir une devise",
-  "change_currency": "Changer de devise"
+  "change_currency": "Changer de devise",
+  "search_currency": "Rechercher une devise"
 }

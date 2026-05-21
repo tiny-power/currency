@@ -4,5 +4,6 @@
   "edit": "편집",
   "add_currency": "통화 추가",
   "choose_currency": "통화 선택",
-  "change_currency": "통화 변경"
+  "change_currency": "통화 변경",
+  "search_currency": "통화 검색"
 }

@@ -28,5 +28,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "choose_currency": MessageLookupByLibrary.simpleMessage("選擇貨幣"),
     "delete": MessageLookupByLibrary.simpleMessage("刪除"),
     "edit": MessageLookupByLibrary.simpleMessage("編輯"),
+    "search_currency": MessageLookupByLibrary.simpleMessage("搜尋貨幣"),
   };
 }

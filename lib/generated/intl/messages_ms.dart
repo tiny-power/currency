@@ -28,5 +28,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "choose_currency": MessageLookupByLibrary.simpleMessage("Pilih Mata Wang"),
     "delete": MessageLookupByLibrary.simpleMessage("Padam"),
     "edit": MessageLookupByLibrary.simpleMessage("Edit"),
+    "search_currency": MessageLookupByLibrary.simpleMessage("Cari Mata Wang"),
   };
 }

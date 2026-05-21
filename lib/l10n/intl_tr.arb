@@ -4,5 +4,6 @@
   "edit": "Düzenle",
   "add_currency": "Para Birimi Ekle",
   "choose_currency": "Para Birimi Seç",
-  "change_currency": "Para Birimini Değiştir"
+  "change_currency": "Para Birimini Değiştir",
+  "search_currency": "Para birimi ara"
 }

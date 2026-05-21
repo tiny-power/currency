@@ -4,5 +4,6 @@
   "edit": "編集",
   "add_currency": "通貨を追加",
   "choose_currency": "通貨を選択",
-  "change_currency": "通貨を変更"
+  "change_currency": "通貨を変更",
+  "search_currency": "通貨を検索"
 }

@@ -30,5 +30,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "choose_currency": MessageLookupByLibrary.simpleMessage("Para Birimi Seç"),
     "delete": MessageLookupByLibrary.simpleMessage("Sil"),
     "edit": MessageLookupByLibrary.simpleMessage("Düzenle"),
+    "search_currency": MessageLookupByLibrary.simpleMessage("Para birimi ara"),
   };
 }

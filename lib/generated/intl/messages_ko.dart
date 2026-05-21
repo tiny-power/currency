@@ -28,5 +28,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "choose_currency": MessageLookupByLibrary.simpleMessage("통화 선택"),
     "delete": MessageLookupByLibrary.simpleMessage("삭제"),
     "edit": MessageLookupByLibrary.simpleMessage("편집"),
+    "search_currency": MessageLookupByLibrary.simpleMessage("통화 검색"),
   };
 }

@@ -28,5 +28,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "choose_currency": MessageLookupByLibrary.simpleMessage("เลือกสกุลเงิน"),
     "delete": MessageLookupByLibrary.simpleMessage("ลบ"),
     "edit": MessageLookupByLibrary.simpleMessage("แก้ไข"),
+    "search_currency": MessageLookupByLibrary.simpleMessage("ค้นหาสกุลเงิน"),
   };
 }

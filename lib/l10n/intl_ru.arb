@@ -4,5 +4,6 @@
   "edit": "Редактировать",
   "add_currency": "Добавить валюту",
   "choose_currency": "Выбрать валюту",
-  "change_currency": "Изменить валюту"
+  "change_currency": "Изменить валюту",
+  "search_currency": "Поиск валюты"
 }

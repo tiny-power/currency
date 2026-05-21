@@ -78,7 +78,7 @@ class _NewEventPageState extends State<NewEventPage> with RouteAware {
               padding: const .all(12),
               child: TextField(
                 decoration: InputDecoration(
-                  hintText: "搜索货币",
+                  hintText: S.current.search_currency,
                   prefixIcon: const Icon(Icons.search),
                   filled: true,
                   fillColor: Theme.of(
