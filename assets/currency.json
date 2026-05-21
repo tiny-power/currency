@@ -402,6 +402,12 @@
         "status": 2
     },
     {
+        "name": "CUP",
+        "desc": "Cuban Peso",
+        "symbol": "₱",
+        "status": 2
+    },
+    {
         "name": "CVE",
         "desc": "Cape Verdean Escudo",
         "symbol": "$",
@@ -642,6 +648,12 @@
         "status": 2
     },
     {
+        "name": "MRU",
+        "desc": "Mauritanian Ouguiya",
+        "symbol": "UM",
+        "status": 2
+    },
+    {
         "name": "MVR",
         "desc": "Maldivian Rufiyaa",
         "symbol": "Rf",
@@ -762,6 +774,12 @@
         "status": 2
     },
     {
+        "name": "SSP",
+        "desc": "South Sudanese Pound",
+        "symbol": "£",
+        "status": 2
+    },
+    {
         "name": "SYP",
         "desc": "Syrian Pound",
         "symbol": "£",
@@ -780,6 +798,12 @@
         "status": 2
     },
     {
+        "name": "TMT",
+        "desc": "Turkmenistani Manat",
+        "symbol": "m",
+        "status": 2
+    },
+    {
         "name": "TND",
         "desc": "Tunisian Dinar",
         "symbol": "د.ت",
@@ -795,6 +819,12 @@
         "name": "TTD",
         "desc": "Trinidad and Tobago Dollar",
         "symbol": "TT$",
+        "status": 2
+    },
+    {
+        "name": "TVD",
+        "desc": "Tuvaluan Dollar",
+        "symbol": "$",
         "status": 2
     },
     {
@@ -858,6 +888,12 @@
         "status": 2
     },
     {
+        "name": "XCG",
+        "desc": "Caribbean Guilder",
+        "symbol": "Cg",
+        "status": 2
+    },
+    {
         "name": "XPF",
         "desc": "CFP Franc",
         "symbol": "₣",
@@ -873,6 +909,12 @@
         "name": "ZMW",
         "desc": "Zambian Kwacha",
         "symbol": "ZK",
+        "status": 2
+    },
+    {
+        "name": "ZWG",
+        "desc": "Zimbabwe Gold",
+        "symbol": "ZiG",
         "status": 2
     }
 ]
