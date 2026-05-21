@@ -58,6 +58,11 @@ class _NewEventPageState extends State<NewEventPage> with RouteAware {
     }
   }
 
+  void filterSearch(String keyword) {
+    final currencyModel = Provider.of<CurrencyModel>(context, listen: false);
+    currencyModel.queryByKeyword(keyword);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -67,71 +72,106 @@ class _NewEventPageState extends State<NewEventPage> with RouteAware {
         elevation: 0,
       ),
       body: SafeArea(
-        child: Consumer<CurrencyModel>(
-          builder: (context, currencyModel, child) {
-            return Container(
-              margin: .only(top: 6),
-              child: ListView.separated(
-                itemCount: currencyModel.list.length,
-                cacheExtent: 56,
-                separatorBuilder: (context, index) {
-                  return Divider(thickness: 0.25);
-                },
-                itemBuilder: (context, index) {
-                  return GestureDetector(
-                    behavior: .opaque,
-                    onTap: () =>
-                        onDetailTap(currencyModel.list[index]['id'], index),
-                    child: Container(
-                      padding: .only(left: 12, right: 12, top: 2, bottom: 2),
-                      child: Row(
-                        spacing: 12,
-                        children: [
-                          Container(
-                            decoration: BoxDecoration(
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Theme.of(
-                                    context,
-                                  ).colorScheme.outlineVariant,
-                                  blurRadius: 8,
-                                  offset: Offset(0, 4),
-                                ),
-                              ],
-                            ),
-                            child: ClipRRect(
-                              borderRadius: .circular(4),
-                              child: Image.asset(
-                                'assets/finance/${currencyModel.list[index]['name']}.webp',
-                                width: 60,
-                                height: 40,
-                                cacheWidth: 60,
-                                cacheHeight: 40,
-                                fit: .fill,
-                              ),
-                            ),
+        child: Column(
+          children: [
+            Padding(
+              padding: const .all(12),
+              child: TextField(
+                decoration: InputDecoration(
+                  hintText: "搜索货币",
+                  prefixIcon: const Icon(Icons.search),
+                  filled: true,
+                  fillColor: Theme.of(
+                    context,
+                  ).colorScheme.surfaceContainerHighest,
+                  contentPadding: .symmetric(vertical: 0),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: .circular(8),
+                    borderSide: BorderSide(
+                      color: Theme.of(context).colorScheme.surface,
+                    ),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: .circular(8),
+                    borderSide: BorderSide(
+                      color: Theme.of(context).colorScheme.surface,
+                    ),
+                  ),
+                ),
+                onChanged: filterSearch,
+              ),
+            ),
+            Expanded(
+              child: Consumer<CurrencyModel>(
+                builder: (context, currencyModel, child) {
+                  return ListView.separated(
+                    itemCount: currencyModel.list.length,
+                    cacheExtent: 56,
+                    separatorBuilder: (context, index) {
+                      return Divider(thickness: 0.25);
+                    },
+                    itemBuilder: (context, index) {
+                      return GestureDetector(
+                        behavior: .opaque,
+                        onTap: () =>
+                            onDetailTap(currencyModel.list[index]['id'], index),
+                        child: Container(
+                          padding: .only(
+                            left: 12,
+                            right: 12,
+                            top: 2,
+                            bottom: 2,
                           ),
-                          Column(
-                            crossAxisAlignment: .start,
+                          child: Row(
+                            spacing: 12,
                             children: [
-                              Text(
-                                currencyModel.list[index]['name'],
-                                style: TextStyle(fontWeight: .bold),
+                              Container(
+                                decoration: BoxDecoration(
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.outlineVariant,
+                                      blurRadius: 8,
+                                      offset: Offset(0, 4),
+                                    ),
+                                  ],
+                                ),
+                                child: ClipRRect(
+                                  borderRadius: .circular(4),
+                                  child: Image.asset(
+                                    'assets/finance/${currencyModel.list[index]['name']}.webp',
+                                    width: 60,
+                                    height: 40,
+                                    cacheWidth: 60,
+                                    cacheHeight: 40,
+                                    fit: .fill,
+                                  ),
+                                ),
                               ),
-                              Text(
-                                currencyModel.list[index]['desc'],
-                                style: TextStyle(fontSize: 12),
+                              Column(
+                                crossAxisAlignment: .start,
+                                children: [
+                                  Text(
+                                    currencyModel.list[index]['name'],
+                                    style: TextStyle(fontWeight: .bold),
+                                  ),
+                                  Text(
+                                    currencyModel.list[index]['desc'],
+                                    style: TextStyle(fontSize: 12),
+                                  ),
+                                ],
                               ),
                             ],
                           ),
-                        ],
-                      ),
-                    ),
+                        ),
+                      );
+                    },
                   );
                 },
               ),
-            );
-          },
+            ),
+          ],
         ),
       ),
     );
