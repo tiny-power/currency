@@ -127,7 +127,9 @@ class _NewEventPageState extends State<NewEventPage> with RouteAware {
                             spacing: 12,
                             children: [
                               CountryFlag.fromCurrencyCode(
-                                currencyModel.list[index]['name'],
+                                currencyModel.list[index]['name'] == 'ZWG'
+                                    ? 'ZWL'
+                                    : currencyModel.list[index]['name'],
                                 theme: const ImageTheme(
                                   shape: RoundedRectangle(6),
                                 ),

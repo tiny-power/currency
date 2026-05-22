@@ -377,7 +377,9 @@ class _HomePageState extends State<HomePage> with RouteAware {
                             crossAxisAlignment: .start,
                             children: [
                               Text(
-                                currencyModel.list[index]['name'],
+                                currencyModel.list[index]['name'] == 'ZWG'
+                                    ? 'ZWL'
+                                    : currencyModel.list[index]['name'],
                                 style: TextStyle(fontWeight: .bold),
                               ),
                               SizedBox(
