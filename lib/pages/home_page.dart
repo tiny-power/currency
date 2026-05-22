@@ -4,6 +4,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:country_flags/country_flags.dart';
 import 'package:currency/main.dart';
 import 'package:currency/providers/currency_model.dart';
 import 'package:currency/providers/purchage_model.dart';
@@ -182,6 +183,10 @@ class _HomePageState extends State<HomePage> with RouteAware {
   void _onPressed() async {
     context.push('/newEvent');
   }
+
+  // void _onChart() {
+  //   context.push('/chart');
+  // }
 
   Future<void> _onSelected(int index, String name) async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -364,16 +369,9 @@ class _HomePageState extends State<HomePage> with RouteAware {
                       child: Row(
                         spacing: 6,
                         children: [
-                          ClipRRect(
-                            borderRadius: .circular(6),
-                            child: Image.asset(
-                              'assets/finance/${currencyModel.list[index]['name']}.webp',
-                              width: 32,
-                              height: 32,
-                              cacheWidth: 60,
-                              cacheHeight: 40,
-                              fit: .fill,
-                            ),
+                          CountryFlag.fromCurrencyCode(
+                            currencyModel.list[index]['name'],
+                            theme: const ImageTheme(shape: Circle()),
                           ),
                           Column(
                             crossAxisAlignment: .start,
@@ -441,7 +439,13 @@ class _HomePageState extends State<HomePage> with RouteAware {
           onPressed: _onPruchage,
           icon: Icon(Icons.diamond_outlined, color: Color(0xFFFACC15)),
         ),
-        actions: [IconButton(onPressed: _onPressed, icon: Icon(Icons.add))],
+        actions: [
+          // IconButton(
+          //   onPressed: _onChart,
+          //   icon: Icon(Icons.stacked_line_chart_outlined),
+          // ),
+          IconButton(onPressed: _onPressed, icon: Icon(Icons.add)),
+        ],
       ),
       body: Column(
         children: [

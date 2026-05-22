@@ -1,4 +1,5 @@
 // ignore_for_file: use_build_context_synchronously
+import 'package:country_flags/country_flags.dart';
 import 'package:currency/providers/currency_model.dart';
 import 'package:currency/providers/purchage_model.dart';
 import 'package:go_router/go_router.dart';
@@ -125,28 +126,10 @@ class _NewEventPageState extends State<NewEventPage> with RouteAware {
                           child: Row(
                             spacing: 12,
                             children: [
-                              Container(
-                                decoration: BoxDecoration(
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Theme.of(
-                                        context,
-                                      ).colorScheme.outlineVariant,
-                                      blurRadius: 8,
-                                      offset: Offset(0, 4),
-                                    ),
-                                  ],
-                                ),
-                                child: ClipRRect(
-                                  borderRadius: .circular(4),
-                                  child: Image.asset(
-                                    'assets/finance/${currencyModel.list[index]['name']}.webp',
-                                    width: 60,
-                                    height: 40,
-                                    cacheWidth: 60,
-                                    cacheHeight: 40,
-                                    fit: .fill,
-                                  ),
+                              CountryFlag.fromCurrencyCode(
+                                currencyModel.list[index]['name'],
+                                theme: const ImageTheme(
+                                  shape: RoundedRectangle(6),
                                 ),
                               ),
                               Column(

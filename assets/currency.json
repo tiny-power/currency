@@ -750,7 +750,7 @@
         "status": 2
     },
     {
-        "name": "SLE",
+        "name": "SLL",
         "desc": "Sierra Leonean Leone",
         "symbol": "Le",
         "status": 2
@@ -888,12 +888,6 @@
         "status": 2
     },
     {
-        "name": "XCG",
-        "desc": "Caribbean Guilder",
-        "symbol": "Cg",
-        "status": 2
-    },
-    {
         "name": "XPF",
         "desc": "CFP Franc",
         "symbol": "₣",
@@ -912,7 +906,7 @@
         "status": 2
     },
     {
-        "name": "ZWG",
+        "name": "ZWL",
         "desc": "Zimbabwe Gold",
         "symbol": "ZiG",
         "status": 2
