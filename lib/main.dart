@@ -85,8 +85,8 @@ class _MyAppState extends State<MyApp> {
       ],
       child: MaterialApp.router(
         debugShowCheckedModeBanner: false,
-        theme: FlexThemeData.light(scheme: FlexScheme.shadGray),
-        darkTheme: FlexThemeData.dark(scheme: FlexScheme.shadGray),
+        theme: FlexThemeData.light(scheme: FlexScheme.shadBlue),
+        darkTheme: FlexThemeData.dark(scheme: FlexScheme.shadBlue),
         themeMode: ThemeMode.system,
         routerConfig: AppRoutes.router,
         localizationsDelegates: [

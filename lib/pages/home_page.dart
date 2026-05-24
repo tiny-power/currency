@@ -363,8 +363,10 @@ class _HomePageState extends State<HomePage> with RouteAware {
                 decoration: BoxDecoration(
                   borderRadius: .circular(12),
                   color: selectIndex == index
-                      ? Color(0xFFF2A33C)
-                      : Theme.of(context).colorScheme.onPrimary,
+                      ? Theme.of(
+                          context,
+                        ).colorScheme.primaryFixed.withOpacity(0.5)
+                      : Theme.of(context).colorScheme.surface,
                 ),
                 child: Row(
                   spacing: 12,
@@ -376,10 +378,8 @@ class _HomePageState extends State<HomePage> with RouteAware {
                         color: selectIndex == index
                             ? Theme.of(
                                 context,
-                              ).colorScheme.secondary.withOpacity(0.15)
-                            : Theme.of(
-                                context,
-                              ).colorScheme.secondary.withOpacity(0.75),
+                              ).colorScheme.secondary.withOpacity(0.35)
+                            : Theme.of(context).colorScheme.secondary,
                       ),
                       child: Row(
                         spacing: 6,
@@ -424,9 +424,11 @@ class _HomePageState extends State<HomePage> with RouteAware {
                           Text(
                             currencyModel.list[index]['symbol'],
                             style: TextStyle(
-                              fontSize: 20,
+                              fontSize: 18,
                               fontWeight: .bold,
-                              color: Theme.of(context).colorScheme.outline,
+                              color: selectIndex == index
+                                  ? Theme.of(context).colorScheme.primary
+                                  : Theme.of(context).colorScheme.outline,
                             ),
                           ),
                         ],
@@ -454,14 +456,20 @@ class _HomePageState extends State<HomePage> with RouteAware {
         elevation: 0,
         leading: IconButton(
           onPressed: _onPruchage,
-          icon: Icon(Icons.diamond_outlined, color: Color(0xFFFACC15)),
+          icon: Icon(
+            Icons.diamond_outlined,
+            color: Theme.of(context).colorScheme.primary,
+          ),
         ),
         actions: [
           // IconButton(
           //   onPressed: _onChart,
           //   icon: Icon(Icons.stacked_line_chart_outlined),
           // ),
-          IconButton(onPressed: _onPressed, icon: Icon(Icons.add)),
+          IconButton(
+            onPressed: _onPressed,
+            icon: Icon(Icons.add, color: Theme.of(context).colorScheme.primary),
+          ),
         ],
       ),
       body: Column(
@@ -492,14 +500,12 @@ class _HomePageState extends State<HomePage> with RouteAware {
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.outlineVariant,
+                              color: Theme.of(context).colorScheme.surface,
                               borderRadius: .circular(60),
                             ),
                             child: Icon(
                               Icons.backspace_outlined,
-                              size: 32,
+                              size: 30,
                               fontWeight: .w400,
                             ),
                           ),
@@ -516,14 +522,12 @@ class _HomePageState extends State<HomePage> with RouteAware {
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.outlineVariant,
+                              color: Theme.of(context).colorScheme.surface,
                               borderRadius: .circular(60),
                             ),
                             child: Text(
                               'C',
-                              style: TextStyle(fontWeight: .w500, fontSize: 32),
+                              style: TextStyle(fontWeight: .w500, fontSize: 30),
                             ),
                           ),
                         ),
@@ -539,14 +543,12 @@ class _HomePageState extends State<HomePage> with RouteAware {
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.outlineVariant,
+                              color: Theme.of(context).colorScheme.surface,
                               borderRadius: .circular(60),
                             ),
                             child: Text(
                               '%',
-                              style: TextStyle(fontWeight: .w500, fontSize: 32),
+                              style: TextStyle(fontWeight: .w500, fontSize: 30),
                             ),
                           ),
                         ),
@@ -562,7 +564,7 @@ class _HomePageState extends State<HomePage> with RouteAware {
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
-                              color: Color(0xFFFF9500),
+                              color: Theme.of(context).colorScheme.primary,
                               borderRadius: .circular(60),
                             ),
                             child: Text(
@@ -592,7 +594,7 @@ class _HomePageState extends State<HomePage> with RouteAware {
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.onPrimary,
+                              color: Theme.of(context).colorScheme.surface,
                               borderRadius: .circular(60),
                             ),
                             child: Text(
@@ -613,7 +615,7 @@ class _HomePageState extends State<HomePage> with RouteAware {
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.onPrimary,
+                              color: Theme.of(context).colorScheme.surface,
                               borderRadius: .circular(60),
                             ),
                             child: Text(
@@ -634,7 +636,7 @@ class _HomePageState extends State<HomePage> with RouteAware {
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.onPrimary,
+                              color: Theme.of(context).colorScheme.surface,
                               borderRadius: .circular(60),
                             ),
                             child: Text(
@@ -655,7 +657,7 @@ class _HomePageState extends State<HomePage> with RouteAware {
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
-                              color: Color(0xFFFF9500),
+                              color: Theme.of(context).colorScheme.primary,
                               borderRadius: .circular(60),
                             ),
                             child: Text(
@@ -685,7 +687,7 @@ class _HomePageState extends State<HomePage> with RouteAware {
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.onPrimary,
+                              color: Theme.of(context).colorScheme.surface,
                               borderRadius: .circular(60),
                             ),
                             child: Text(
@@ -706,7 +708,7 @@ class _HomePageState extends State<HomePage> with RouteAware {
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.onPrimary,
+                              color: Theme.of(context).colorScheme.surface,
                               borderRadius: .circular(60),
                             ),
                             child: Text(
@@ -727,7 +729,7 @@ class _HomePageState extends State<HomePage> with RouteAware {
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.onPrimary,
+                              color: Theme.of(context).colorScheme.surface,
                               borderRadius: .circular(60),
                             ),
                             child: Text(
@@ -748,7 +750,7 @@ class _HomePageState extends State<HomePage> with RouteAware {
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
-                              color: Color(0xFFFF9500),
+                              color: Theme.of(context).colorScheme.primary,
                               borderRadius: .circular(60),
                             ),
                             child: Text(
@@ -778,7 +780,7 @@ class _HomePageState extends State<HomePage> with RouteAware {
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.onPrimary,
+                              color: Theme.of(context).colorScheme.surface,
                               borderRadius: .circular(60),
                             ),
                             child: Text(
@@ -799,7 +801,7 @@ class _HomePageState extends State<HomePage> with RouteAware {
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.onPrimary,
+                              color: Theme.of(context).colorScheme.surface,
                               borderRadius: .circular(60),
                             ),
                             child: Text(
@@ -820,7 +822,7 @@ class _HomePageState extends State<HomePage> with RouteAware {
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.onPrimary,
+                              color: Theme.of(context).colorScheme.surface,
                               borderRadius: .circular(60),
                             ),
                             child: Text(
@@ -841,7 +843,7 @@ class _HomePageState extends State<HomePage> with RouteAware {
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
-                              color: Color(0xFFFF9500),
+                              color: Theme.of(context).colorScheme.primary,
                               borderRadius: .circular(60),
                             ),
                             child: Text(
@@ -872,7 +874,7 @@ class _HomePageState extends State<HomePage> with RouteAware {
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.onPrimary,
+                              color: Theme.of(context).colorScheme.surface,
                               borderRadius: .circular(60),
                             ),
                             child: Text(
@@ -893,7 +895,7 @@ class _HomePageState extends State<HomePage> with RouteAware {
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.onPrimary,
+                              color: Theme.of(context).colorScheme.surface,
                               borderRadius: .circular(60),
                             ),
                             child: Text(
@@ -914,7 +916,7 @@ class _HomePageState extends State<HomePage> with RouteAware {
                           child: Container(
                             alignment: .center,
                             decoration: BoxDecoration(
-                              color: Color(0xFFFF9500),
+                              color: Theme.of(context).colorScheme.primary,
                               borderRadius: .circular(60),
                             ),
                             child: Text(
