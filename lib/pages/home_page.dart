@@ -226,6 +226,21 @@ class _HomePageState extends State<HomePage> with RouteAware {
       controller.text = '';
     } else if (key == '%') {
       controller.text = controller.text + key;
+      try {
+        String input = controller.text
+            .replaceAll('÷', '/')
+            .replaceAll('×', '*')
+            .replaceAll('%', '/100');
+        ExpressionParser p = GrammarParser();
+        Expression exp = p.parse(input);
+        var evaluator = RealEvaluator();
+        num value = evaluator.evaluate(exp);
+        setState(() {
+          selectValue = value.toDouble();
+        });
+      } catch (e) {
+        e.toString();
+      }
     } else if (key == '÷') {
       controller.text = controller.text + key;
     } else if (key == '×') {
