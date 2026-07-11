@@ -49,7 +49,6 @@ class _HomePageState extends State<HomePage> with RouteAware {
     getBaseRate();
     super.initState();
     purchasesListener();
-    initPruchage();
     subscription = Connectivity().onConnectivityChanged.listen((
       List<ConnectivityResult> result,
     ) {
@@ -57,13 +56,6 @@ class _HomePageState extends State<HomePage> with RouteAware {
         getBaseRate();
       }
     });
-  }
-
-  Future<void> initPruchage() async {
-    final purchageModel = Provider.of<PurchageModel>(context, listen: false);
-    if (!purchageModel.value) {
-      await RevenueCatUI.presentPaywall();
-    }
   }
 
   void purchasesListener() {
@@ -133,6 +125,14 @@ class _HomePageState extends State<HomePage> with RouteAware {
     }
   }
 
+  Future<void> _saveSelectValue(double value) async {
+    if (value == 0) {
+      return;
+    }
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setDouble('value', value);
+  }
+
   void getBaseRate() async {
     try {
       final response = await dio.get('https://fxapi.app/api/usd.json');
@@ -171,6 +171,7 @@ class _HomePageState extends State<HomePage> with RouteAware {
     String name = currencyModel.list[0]['name'];
     setState(() {
       selectIndex = 0;
+      selectName = name;
       switchName = name;
     });
     controller.text = '';
@@ -189,12 +190,21 @@ class _HomePageState extends State<HomePage> with RouteAware {
   // }
 
   Future<void> _onSelected(int index, String name) async {
+    double value = selectValue;
+    if (rates[name] != null && rates[selectName] != null) {
+      value = rates[name] * selectValue / rates[selectName];
+    }
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     await prefs.setInt('index', index);
     await prefs.setString('name', name);
+    if (value != 0) {
+      await prefs.setDouble('value', value);
+    }
     setState(() {
       selectIndex = index;
+      selectName = name;
       switchName = name;
+      selectValue = value;
     });
     controller.text = '';
   }
@@ -218,6 +228,7 @@ class _HomePageState extends State<HomePage> with RouteAware {
           setState(() {
             selectValue = value.toDouble();
           });
+          _saveSelectValue(value.toDouble());
         } catch (e) {
           e.toString();
         }
@@ -238,6 +249,7 @@ class _HomePageState extends State<HomePage> with RouteAware {
         setState(() {
           selectValue = value.toDouble();
         });
+        _saveSelectValue(value.toDouble());
       } catch (e) {
         e.toString();
       }
@@ -259,6 +271,10 @@ class _HomePageState extends State<HomePage> with RouteAware {
         Expression exp = p.parse(input);
         var evaluator = RealEvaluator();
         num value = evaluator.evaluate(exp);
+        setState(() {
+          selectValue = value.toDouble();
+        });
+        _saveSelectValue(value.toDouble());
         if (value == value.toInt()) {
           controller.text = value.toInt().toString();
         } else {
@@ -282,6 +298,7 @@ class _HomePageState extends State<HomePage> with RouteAware {
         setState(() {
           selectValue = value.toDouble();
         });
+        _saveSelectValue(value.toDouble());
         controller.text = controller.text + key;
       } catch (e) {
         controller.text = controller.text + key;
