@@ -3,7 +3,6 @@ import 'package:currency/pages/home_page.dart';
 import 'package:currency/pages/new_event_page.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:currency/pages/record_page.dart';
 
 final RouteObserver<ModalRoute<void>> routeObserver =
     RouteObserver<ModalRoute<void>>();
@@ -19,7 +18,6 @@ class AppRoutes {
         path: '/newEvent',
         builder: (context, state) => const NewEventPage(),
       ),
-      GoRoute(path: '/record', builder: (context, state) => const RecordPage()),
       GoRoute(path: '/chart', builder: (context, state) => const ChartPage())
     ],
   );

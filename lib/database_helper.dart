@@ -36,13 +36,6 @@ class DatabaseHelper {
     } catch (e) {
       e.toString();
     }
-    try {
-      await db.execute(
-        'CREATE TABLE Rewarder (id INTEGER PRIMARY KEY, record_time TIMESTAMP, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)',
-      );
-    } catch (e) {
-      e.toString();
-    }
     return db;
   }
 }

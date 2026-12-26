@@ -3,15 +3,8 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:currency/providers/banner_model.dart';
 import 'package:currency/providers/currency_model.dart';
-import 'package:currency/providers/native_model.dart';
 import 'package:currency/providers/purchage_model.dart';
-import 'package:currency/providers/reward_model.dart';
-import 'package:currency/providers/rewarder_model.dart';
-import 'package:currency/providers/seconder_model.dart';
-import 'package:currency/providers/splash_model.dart';
-import 'package:currency/providers/udider_model.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:dio/dio.dart';
 import 'package:flex_color_scheme/flex_color_scheme.dart';
@@ -23,9 +16,7 @@ import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'generated/l10n.dart';
-import 'package:event_bus/event_bus.dart';
 
-final EventBus eventBus = EventBus();
 final dio = Dio();
 
 Future<void> main() async {
@@ -73,15 +64,8 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => BannerModel()),
         ChangeNotifierProvider(create: (_) => CurrencyModel()),
-        ChangeNotifierProvider(create: (_) => NativeModel()),
-        ChangeNotifierProvider(create: (_) => PurchageModel()),
-        ChangeNotifierProvider(create: (_) => RewardModel()),
-        ChangeNotifierProvider(create: (_) => RewarderModel()),
-        ChangeNotifierProvider(create: (_) => SeconderModel()),
-        ChangeNotifierProvider(create: (_) => SplashModel()),
-        ChangeNotifierProvider(create: (_) => UdiderModel()),
+        ChangeNotifierProvider(create: (_) => PurchageModel())
       ],
       child: MaterialApp.router(
         debugShowCheckedModeBanner: false,
